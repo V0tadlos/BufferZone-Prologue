@@ -2,8 +2,11 @@ using UnityEngine;
 
 namespace AbstractCode
 {
-    public class PlayerController : MonoBehaviour
+    /// <summary>
+    /// Код отвечет за управление персонажем(Player). Player = Singelton.
+    /// </summary>
+    public abstract class PlayerController : MonoBehaviour
     {
-
+        //[Header("PlayerController.")]
     }
 }
