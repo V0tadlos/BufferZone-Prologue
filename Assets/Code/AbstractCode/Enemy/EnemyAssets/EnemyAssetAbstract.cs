@@ -9,9 +9,9 @@ namespace AbstractCode
     /// </summary>
     [CreateAssetMenu]
         
-    public sealed class EnemyAssetsAbstract : ScriptableObject
+    public sealed class EnemyAssetAbstract : ScriptableObject
     {
-        [Header("EnemyAssetsAbstract.")]
+        [Header("EnemyAssetAbstract.")]
 
         [Header("Объект игнорирует повреждения.")]
         public bool indestructible;
