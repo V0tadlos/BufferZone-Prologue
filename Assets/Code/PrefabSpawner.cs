@@ -1,10 +1,13 @@
 using AbstractCode;
 using UnityEngine;
 
-public class PrefabSpawner : PrefabSpawnerAbstract
+namespace BufferZone
 {
-    protected new void Update()
+    public class PrefabSpawner : PrefabSpawnerAbstract
     {
-        base.Update();
+        protected new void Update()
+        {
+            base.Update();
+        }
     }
 }

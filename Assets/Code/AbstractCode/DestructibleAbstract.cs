@@ -49,8 +49,16 @@ namespace  AbstractCode
 
         protected virtual void Awake()
         {
-            m_CurrentHitPoints = m_HitPoints;
             GetParametersFromAsset(asset);
+            m_CurrentHitPoints = m_HitPoints;
+        }
+        public void SetIndestructibleOn()
+        {
+            m_Indestructible = true;
+        }
+        public void SetIndestructibleOff()
+        {
+            m_Indestructible = false;
         }
 
         public void ApplyDamage(int damage)
@@ -67,9 +75,10 @@ namespace  AbstractCode
             }
         }
 
-        public void AddHitPoints(float hp)
+        public void AddHitPoints(int hp)
         {
-            m_CurrentHitPoints = (int)Mathf.Clamp(m_CurrentHitPoints + hp, 0, m_HitPoints);
+            //m_CurrentHitPoints = (int)Mathf.Clamp(m_CurrentHitPoints + hp, 0, m_HitPoints);
+            m_CurrentHitPoints = m_CurrentHitPoints + hp; 
         }
 
         protected virtual void OnDeath()
