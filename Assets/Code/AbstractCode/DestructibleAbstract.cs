@@ -6,7 +6,7 @@ namespace  AbstractCode
 {
     /// <summary>
     /// Код отвечает за здоровье(пополнение, уменьшение, бессмертие).
-    /// Требует для работы EnemyAsset.
+    /// Требует для работы UnitAsset.
     /// ImpactEffect по желанию.
     /// </summary>
     public abstract class DestructibleAbstract : MonoBehaviour
@@ -14,8 +14,8 @@ namespace  AbstractCode
         [Header("DestructibleAbstract.")]
 
 
-        [Header("EnemyAsset с настроками.")]
-        [SerializeField] private EnemyAssetAbstract asset;
+        [Header("UnitAsset с настроками.")]
+        [SerializeField] private UnitAssetAbstract asset;
 
 
         [Header("Объект игнорирует повреждения.")]
@@ -85,7 +85,7 @@ namespace  AbstractCode
             m_EventOnDeath?.Invoke();
         }
 
-        protected void GetParametersFromAsset(EnemyAssetAbstract asset)
+        protected void GetParametersFromAsset(UnitAssetAbstract asset)
         {
             m_Indestructible = asset.indestructible;
             m_HitPoints = asset.hitPoints;

@@ -5,13 +5,13 @@ namespace AbstractCode
     
         
     /// <summary>
-    /// Настройки врагов СкриптаблОбджект.
+    /// Настройки юнита СкриптаблОбджект.
     /// </summary>
     [CreateAssetMenu]
         
-    public sealed class EnemyAssetAbstract : ScriptableObject
+    public sealed class UnitAssetAbstract : ScriptableObject
     {
-        [Header("EnemyAssetAbstract.")]
+        [Header("UnitAssetAbstract.")]
 
         [Header("Объект игнорирует повреждения.")]
         public bool indestructible;
