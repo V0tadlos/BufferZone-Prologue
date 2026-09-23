@@ -15,7 +15,7 @@ namespace  AbstractCode
 
 
         [Header("UnitAsset с настроками.")]
-        [SerializeField] private UnitAssetAbstract asset;
+        [SerializeField] private UnitAsset asset;
 
 
         [Header("Объект игнорирует повреждения.")]
@@ -94,7 +94,7 @@ namespace  AbstractCode
             m_EventOnDeath?.Invoke();
         }
 
-        protected void GetParametersFromAsset(UnitAssetAbstract asset)
+        protected void GetParametersFromAsset(UnitAsset asset)
         {
             m_Indestructible = asset.indestructible;
             m_HitPoints = asset.hitPoints;

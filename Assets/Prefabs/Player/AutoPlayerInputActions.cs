@@ -93,24 +93,42 @@ public partial class @AutoPlayerInputActions: IInputActionCollection2, IDisposab
             ""id"": ""4f09301e-6bac-4865-8d08-a191c374ce8e"",
             ""actions"": [
                 {
-                    ""name"": ""Move"",
+                    ""name"": ""MoveLeftRight"",
                     ""type"": ""Value"",
                     ""id"": ""4ed1d8c8-af9f-4404-b18f-296e91fb50a1"",
                     ""expectedControlType"": ""Axis"",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""MoveUpDown"",
+                    ""type"": ""Value"",
+                    ""id"": ""8e5f950a-5d52-456e-9020-e409a663a815"",
+                    ""expectedControlType"": ""Axis"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""MoveJump"",
+                    ""type"": ""Button"",
+                    ""id"": ""088bc1f4-6fb4-49df-b7be-ab7f20d565bc"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
                 {
-                    ""name"": ""1D Axis"",
+                    ""name"": ""1D Axis(D,A)"",
                     ""id"": ""b1785072-cc6c-46b0-ab3c-bebcaa5d8308"",
                     ""path"": ""1DAxis"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Move"",
+                    ""action"": ""MoveLeftRight"",
                     ""isComposite"": true,
                     ""isPartOfComposite"": false
                 },
@@ -121,7 +139,7 @@ public partial class @AutoPlayerInputActions: IInputActionCollection2, IDisposab
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Move"",
+                    ""action"": ""MoveLeftRight"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -132,9 +150,53 @@ public partial class @AutoPlayerInputActions: IInputActionCollection2, IDisposab
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Move"",
+                    ""action"": ""MoveLeftRight"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""1D Axis(W,S)"",
+                    ""id"": ""07e5bc6c-55e9-460d-8818-e26ece7b298e"",
+                    ""path"": ""1DAxis"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveUpDown"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""Positive"",
+                    ""id"": ""86645210-80f7-4829-93d1-c0d56f0e0892"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveUpDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""Negative"",
+                    ""id"": ""a4b596be-faff-4f52-a5ca-ca1ce2401054"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveUpDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e65b0c0e-d8d9-46c7-a65a-570ed5daebf3"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveJump"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -143,7 +205,9 @@ public partial class @AutoPlayerInputActions: IInputActionCollection2, IDisposab
 }");
         // Keyboard
         m_Keyboard = asset.FindActionMap("Keyboard", throwIfNotFound: true);
-        m_Keyboard_Move = m_Keyboard.FindAction("Move", throwIfNotFound: true);
+        m_Keyboard_MoveLeftRight = m_Keyboard.FindAction("MoveLeftRight", throwIfNotFound: true);
+        m_Keyboard_MoveUpDown = m_Keyboard.FindAction("MoveUpDown", throwIfNotFound: true);
+        m_Keyboard_MoveJump = m_Keyboard.FindAction("MoveJump", throwIfNotFound: true);
     }
 
     ~@AutoPlayerInputActions()
@@ -224,7 +288,9 @@ public partial class @AutoPlayerInputActions: IInputActionCollection2, IDisposab
     // Keyboard
     private readonly InputActionMap m_Keyboard;
     private List<IKeyboardActions> m_KeyboardActionsCallbackInterfaces = new List<IKeyboardActions>();
-    private readonly InputAction m_Keyboard_Move;
+    private readonly InputAction m_Keyboard_MoveLeftRight;
+    private readonly InputAction m_Keyboard_MoveUpDown;
+    private readonly InputAction m_Keyboard_MoveJump;
     /// <summary>
     /// Provides access to input actions defined in input action map "Keyboard".
     /// </summary>
@@ -237,9 +303,17 @@ public partial class @AutoPlayerInputActions: IInputActionCollection2, IDisposab
         /// </summary>
         public KeyboardActions(@AutoPlayerInputActions wrapper) { m_Wrapper = wrapper; }
         /// <summary>
-        /// Provides access to the underlying input action "Keyboard/Move".
+        /// Provides access to the underlying input action "Keyboard/MoveLeftRight".
         /// </summary>
-        public InputAction @Move => m_Wrapper.m_Keyboard_Move;
+        public InputAction @MoveLeftRight => m_Wrapper.m_Keyboard_MoveLeftRight;
+        /// <summary>
+        /// Provides access to the underlying input action "Keyboard/MoveUpDown".
+        /// </summary>
+        public InputAction @MoveUpDown => m_Wrapper.m_Keyboard_MoveUpDown;
+        /// <summary>
+        /// Provides access to the underlying input action "Keyboard/MoveJump".
+        /// </summary>
+        public InputAction @MoveJump => m_Wrapper.m_Keyboard_MoveJump;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -266,9 +340,15 @@ public partial class @AutoPlayerInputActions: IInputActionCollection2, IDisposab
         {
             if (instance == null || m_Wrapper.m_KeyboardActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_KeyboardActionsCallbackInterfaces.Add(instance);
-            @Move.started += instance.OnMove;
-            @Move.performed += instance.OnMove;
-            @Move.canceled += instance.OnMove;
+            @MoveLeftRight.started += instance.OnMoveLeftRight;
+            @MoveLeftRight.performed += instance.OnMoveLeftRight;
+            @MoveLeftRight.canceled += instance.OnMoveLeftRight;
+            @MoveUpDown.started += instance.OnMoveUpDown;
+            @MoveUpDown.performed += instance.OnMoveUpDown;
+            @MoveUpDown.canceled += instance.OnMoveUpDown;
+            @MoveJump.started += instance.OnMoveJump;
+            @MoveJump.performed += instance.OnMoveJump;
+            @MoveJump.canceled += instance.OnMoveJump;
         }
 
         /// <summary>
@@ -280,9 +360,15 @@ public partial class @AutoPlayerInputActions: IInputActionCollection2, IDisposab
         /// <seealso cref="KeyboardActions" />
         private void UnregisterCallbacks(IKeyboardActions instance)
         {
-            @Move.started -= instance.OnMove;
-            @Move.performed -= instance.OnMove;
-            @Move.canceled -= instance.OnMove;
+            @MoveLeftRight.started -= instance.OnMoveLeftRight;
+            @MoveLeftRight.performed -= instance.OnMoveLeftRight;
+            @MoveLeftRight.canceled -= instance.OnMoveLeftRight;
+            @MoveUpDown.started -= instance.OnMoveUpDown;
+            @MoveUpDown.performed -= instance.OnMoveUpDown;
+            @MoveUpDown.canceled -= instance.OnMoveUpDown;
+            @MoveJump.started -= instance.OnMoveJump;
+            @MoveJump.performed -= instance.OnMoveJump;
+            @MoveJump.canceled -= instance.OnMoveJump;
         }
 
         /// <summary>
@@ -324,11 +410,25 @@ public partial class @AutoPlayerInputActions: IInputActionCollection2, IDisposab
     public interface IKeyboardActions
     {
         /// <summary>
-        /// Method invoked when associated input action "Move" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "MoveLeftRight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnMove(InputAction.CallbackContext context);
+        void OnMoveLeftRight(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MoveUpDown" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMoveUpDown(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MoveJump" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMoveJump(InputAction.CallbackContext context);
     }
 }

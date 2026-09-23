@@ -2,14 +2,12 @@ using UnityEngine;
 
 namespace AbstractCode
 {
-    
-        
     /// <summary>
     /// Настройки юнита СкриптаблОбджект.
     /// </summary>
     [CreateAssetMenu]
         
-    public sealed class UnitAssetAbstract : ScriptableObject
+    public sealed class UnitAsset : ScriptableObject
     {
         [Header("UnitAssetAbstract.")]
 
