@@ -3,34 +3,26 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine.Events;
+using AbstractCode;
 
-namespace BufferZone
+namespace BufferZonePrologue
 {
     public class PlayerInputAction : MonoBehaviour
     {
         [Header("PlayerInputActions.")]
         AutoPlayerInputActions m_PlayerInputActions;//Скрипт управления
-        
 
+        [SerializeField] private UnitAsset m_UnitAsset;
+        private float m_PlayerWalkingSpeed;
+        //TODO: Нереализован бег персонажа, скорость которого берем из UnitAsset
+        private float m_PlayerRunningSpeed;
         private void Awake()
         {
+            m_PlayerWalkingSpeed = m_UnitAsset.moveWalkingSpeed;
+            m_PlayerRunningSpeed = m_UnitAsset.moveRunningSpeed;
             m_PlayerInputActions = new AutoPlayerInputActions();
 
-
-            //TODO: Можно ли реализовать это через подписки или тоько апдейт
-
-            //InputAction LR; - вставить над авэйком
-            //MoveLeftRight(InputAction.CallbackContext context) - вставить в метод ниже
-            //LR = m_PlayerInputActions.Keyboard.MoveLeftRight; - оставить тут
-            //LR.performed += MoveLeftRight; - оставить тут
-
-            /*private void OnDestroy()
-            {
-                LR.performed -= MoveLeftRight;
-            }*/                                 //- в самый низ
         }
-
-
 
         /// <summary>
         /// Отключаем управление
@@ -49,34 +41,25 @@ namespace BufferZone
 
         private void Update()
         {
-            MoveLeftRight();
-            MoveUpDown();
-            MoveJump();
+            PlayerControl();
         }
 
-        private void MoveLeftRight()
+        private void PlayerControl()
         {
             float speed;
 
+            //левоПраво
             speed = m_PlayerInputActions.Keyboard.MoveLeftRight.ReadValue<float>();
-            gameObject.transform.Translate(new Vector3((speed / 100), 0, 0));//x,y,z
-        }
-        private void MoveUpDown()
-        {
-            float speed;
-
+            gameObject.transform.Translate(new Vector3((speed/100) * m_PlayerWalkingSpeed, 0, 0));//x,y,z
+            //вверхВниз
             speed = m_PlayerInputActions.Keyboard.MoveUpDown.ReadValue<float>();
-            gameObject.transform.Translate(new Vector3(0, 0, (speed / 100)));//x,y,z
-        }
-        private void MoveJump()
-        {
-
+            gameObject.transform.Translate(new Vector3(0, 0, (speed / 100) * m_PlayerWalkingSpeed));//x,y,z
+            //прыжок
             float jumpHeight;
 
             jumpHeight = m_PlayerInputActions.Keyboard.MoveJump.ReadValue<float>();
             gameObject.transform.Translate(new Vector3(0, (jumpHeight / 10), 0));//x,y,z
         }
-        
     }
 
 }

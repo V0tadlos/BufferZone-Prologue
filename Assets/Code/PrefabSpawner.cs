@@ -1,7 +1,7 @@
 using AbstractCode;
 using UnityEngine;
 
-namespace BufferZone
+namespace BufferZonePrologue
 {
     public class PrefabSpawner : PrefabSpawnerAbstract
     {

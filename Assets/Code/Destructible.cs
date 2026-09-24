@@ -1,7 +1,7 @@
 using UnityEngine;
 using AbstractCode;
 
-namespace BufferZone
+namespace BufferZonePrologue
 {
     public class Destructible : DestructibleAbstract
     {

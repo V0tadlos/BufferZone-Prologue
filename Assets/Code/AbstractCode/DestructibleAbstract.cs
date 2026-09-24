@@ -22,22 +22,28 @@ namespace  AbstractCode
         protected bool m_Indestructible;
         public bool IsIndestructible => m_Indestructible;
 
+
         [Header("Стартовое кол-во хитпоинтов.")]
         protected int m_HitPoints;
+
 
         [Header("Текущие хит поинты.")]
         protected int m_CurrentHitPoints;
         public int HitPoints => m_CurrentHitPoints;
 
+
         [Header("Броня.")]
         protected int m_Armor;
+
 
         [Header("Событие смерти обьекта.")]
         [SerializeField] protected UnityEvent m_EventOnDeath;
         public UnityEvent EventOnDeath => m_EventOnDeath;
 
+
         [Header("Префаб, эффекты уничтожения.")]
         [SerializeField] protected ImpactEffectAbstract m_ExplosionPrefab;
+
 
         [Header("Кол-во очков за уничтожение.")]
         [SerializeField] protected int m_ScoreValue;
@@ -67,8 +73,13 @@ namespace  AbstractCode
             {
                 return;
             }
-            m_CurrentHitPoints -= damage;
+            int takeDamage =  damage - m_Armor;
 
+            if (takeDamage > 0)
+            {
+                m_CurrentHitPoints -= takeDamage;
+            }
+            
             if (m_CurrentHitPoints < 0)
             {
                 OnDeath();

@@ -174,3 +174,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7e88f64eb1a33d439fb79be5b1f4654, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BufferZone.PlayerInputAction
+  m_UnitAsset: {fileID: 11400000, guid: a0d9b63cb204b924ea6cba41f5ff28b1, type: 2}
