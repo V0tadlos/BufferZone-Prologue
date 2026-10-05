@@ -15,9 +15,12 @@ namespace BufferZonePrologue
         [SerializeField] private UnitAsset m_UnitAsset;
         private float m_PlayerWalkingSpeed;
         //TODO: Нереализован бег персонажа, скорость которого берем из UnitAsset
+
+        [SerializeField] private Animator m_Animator;
         private float m_PlayerRunningSpeed;
         private void Awake()
         {
+            m_Animator = GetComponent<Animator>();
             m_PlayerWalkingSpeed = m_UnitAsset.moveWalkingSpeed;
             m_PlayerRunningSpeed = m_UnitAsset.moveRunningSpeed;
             m_PlayerInputActions = new AutoPlayerInputActions();
@@ -46,14 +49,49 @@ namespace BufferZonePrologue
 
         private void PlayerControl()
         {
-            float speed;
+            float speedLR = 0;
+            float speedUD = 0;
+            bool IsMoving;
 
             //левоПраво
-            speed = m_PlayerInputActions.Keyboard.MoveLeftRight.ReadValue<float>();
-            gameObject.transform.Translate(new Vector3((speed/100) * m_PlayerWalkingSpeed, 0, 0));//x,y,z
+            speedLR = m_PlayerInputActions.Keyboard.MoveUpDown.ReadValue<float>();
+            gameObject.transform.Translate(new Vector3(0, 0, (speedLR / 100) * m_PlayerWalkingSpeed));//x,y,z
+
             //вверхВниз
-            speed = m_PlayerInputActions.Keyboard.MoveUpDown.ReadValue<float>();
-            gameObject.transform.Translate(new Vector3(0, 0, (speed / 100) * m_PlayerWalkingSpeed));//x,y,z
+            speedUD = m_PlayerInputActions.Keyboard.MoveLeftRight.ReadValue<float>();
+            gameObject.transform.Translate(new Vector3((speedUD / 100) * m_PlayerWalkingSpeed, 0, 0));//x,y,z
+
+            switch ((LR: speedLR, UD: speedUD))
+            {
+                case (LR: > 0, UD: 0):
+                    IsMoving = true;
+                    m_Animator.SetBool("IsRunForward", IsMoving);
+                    break;
+                case (LR: < 0, UD: 0):
+                    IsMoving = true;
+                    m_Animator.SetBool("IsRunBack", IsMoving);
+                    break;
+
+
+                case (LR: 0, UD: < 0):
+                    IsMoving = true;
+                    m_Animator.SetBool("IsRunUp", IsMoving);
+                    break;
+                case (LR:  0, UD: > 0):
+                    IsMoving = true;
+                    m_Animator.SetBool("IsRunDown", IsMoving);
+                    break;
+
+
+                default:
+                    IsMoving = false;
+                    m_Animator.SetBool("IsRunForward", IsMoving);
+                    m_Animator.SetBool("IsRunBack", IsMoving);
+                    m_Animator.SetBool("IsRunUp", IsMoving);
+                    m_Animator.SetBool("IsRunDown", IsMoving);
+                    break;
+            }
+
             //прыжок
             float jumpHeight;
 
@@ -61,5 +99,4 @@ namespace BufferZonePrologue
             gameObject.transform.Translate(new Vector3(0, (jumpHeight / 10), 0));//x,y,z
         }
     }
-
 }

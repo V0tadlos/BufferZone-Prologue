@@ -135,7 +135,7 @@ public partial class @AutoPlayerInputActions: IInputActionCollection2, IDisposab
                 {
                     ""name"": ""Positive"",
                     ""id"": ""15acf576-cb49-4753-bb88-95b99e10f20d"",
-                    ""path"": ""<Keyboard>/d"",
+                    ""path"": ""<Keyboard>/s"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -146,7 +146,7 @@ public partial class @AutoPlayerInputActions: IInputActionCollection2, IDisposab
                 {
                     ""name"": ""Negative"",
                     ""id"": ""6f0ccb81-1146-4169-bcc9-181e77680270"",
-                    ""path"": ""<Keyboard>/a"",
+                    ""path"": ""<Keyboard>/w"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -168,7 +168,7 @@ public partial class @AutoPlayerInputActions: IInputActionCollection2, IDisposab
                 {
                     ""name"": ""Positive"",
                     ""id"": ""86645210-80f7-4829-93d1-c0d56f0e0892"",
-                    ""path"": ""<Keyboard>/w"",
+                    ""path"": ""<Keyboard>/d"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -179,7 +179,7 @@ public partial class @AutoPlayerInputActions: IInputActionCollection2, IDisposab
                 {
                     ""name"": ""Negative"",
                     ""id"": ""a4b596be-faff-4f52-a5ca-ca1ce2401054"",
-                    ""path"": ""<Keyboard>/s"",
+                    ""path"": ""<Keyboard>/a"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
