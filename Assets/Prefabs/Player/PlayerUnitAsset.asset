@@ -17,5 +17,5 @@ MonoBehaviour:
   armor: 0
   score: 1
   damage: 1
-  moveWalkingSpeed: 10
-  moveRunningSpeed: 20
+  moveWalkingSpeed: 3
+  moveRunningSpeed: 2
