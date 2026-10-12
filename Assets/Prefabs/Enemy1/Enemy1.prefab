@@ -1507,11 +1507,9 @@ GameObject:
   - component: {fileID: 1089557603371190416}
   - component: {fileID: 4031581532248851065}
   - component: {fileID: 2485800484642039833}
-  - component: {fileID: 5747812255231910906}
-  - component: {fileID: 2641738955367671545}
   - component: {fileID: 3823286940194659743}
   m_Layer: 0
-  m_Name: BorisFuse0.1
+  m_Name: Enemy1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1551,9 +1549,9 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4651113820774128061}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 2ecec507081e5af41b2397cc645dd056, type: 3}
-  m_Controller: {fileID: 9100000, guid: a244fc92f05cca54a8e4383f077600fb, type: 2}
+  m_Enabled: 0
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 1
@@ -1592,38 +1590,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &5747812255231910906
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4651113820774128061}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e8b13129d886a4439aa8bc037f8970e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.Destructible
-  asset: {fileID: 11400000, guid: a0d9b63cb204b924ea6cba41f5ff28b1, type: 2}
-  m_EventOnDeath:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ExplosionPrefab: {fileID: 0}
-  m_ScoreValue: 0
---- !u!114 &2641738955367671545
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4651113820774128061}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7e88f64eb1a33d439fb79be5b1f4654, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.PlayerInputAction
-  m_UnitAsset: {fileID: 11400000, guid: a0d9b63cb204b924ea6cba41f5ff28b1, type: 2}
-  m_Animator: {fileID: 0}
 --- !u!136 &3823286940194659743
 CapsuleCollider:
   m_ObjectHideFlags: 0
