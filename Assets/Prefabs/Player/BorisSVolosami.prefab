@@ -2500,7 +2500,7 @@ GameObject:
   - component: {fileID: -140978021705253262}
   - component: {fileID: 7542308796542640167}
   - component: {fileID: -178540047821936915}
-  - component: {fileID: -3650124019364133485}
+  - component: {fileID: 5224230794191865596}
   m_Layer: 0
   m_Name: BorisSVolosami
   m_TagString: Untagged
@@ -2542,7 +2542,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: a244fc92f05cca54a8e4383f077600fb, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
-  m_ApplyRootMotion: 1
+  m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
@@ -2576,7 +2576,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!114 &7542308796542640167
 MonoBehaviour:
@@ -2610,7 +2610,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.PlayerInputAction
   m_UnitAsset: {fileID: 11400000, guid: a0d9b63cb204b924ea6cba41f5ff28b1, type: 2}
   m_Animator: {fileID: 0}
---- !u!136 &-3650124019364133485
+--- !u!136 &5224230794191865596
 CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2629,10 +2629,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.28293297
-  m_Height: 2.0522926
+  m_Radius: 0.69
+  m_Height: 2.2910514
   m_Direction: 1
-  m_Center: {x: 0.004165709, y: 0.9010614, z: 0.07453367}
+  m_Center: {x: -0.02178502, y: 0.96733403, z: 0.1551019}
 --- !u!1 &8383808641321953966
 GameObject:
   m_ObjectHideFlags: 0
