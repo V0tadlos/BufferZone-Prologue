@@ -3,7 +3,7 @@ using System;
 
 namespace AbstractCode
 {
-    public class TimerAbstract 
+    public class Timerok 
     {
         /// <summary>
         /// ТАймер для всяких нужд.

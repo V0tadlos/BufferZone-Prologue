@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 875083584}
   - component: {fileID: 875083583}
   - component: {fileID: 875083586}
+  - component: {fileID: 875083587}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -351,6 +352,21 @@ MonoBehaviour:
       data1: 0
       data2: 0
   defaultFrameSettings: 0
+--- !u!114 &875083587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 875083582}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0792d28378c03c044af721d0208247d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.CameraController
+  m_PlayerPrefab: {fileID: 0}
+  m_Offset: {x: 2, y: 3, z: -16}
+  m_Delay: 1.1
 --- !u!1 &1413996957
 GameObject:
   m_ObjectHideFlags: 0

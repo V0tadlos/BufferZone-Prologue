@@ -20,9 +20,9 @@ namespace AbstractCode
 
         [Header("Задержка спавна.")]
         [SerializeField] private float m_TimeSpawnDelay;
-        private TimerAbstract m_Timer = new TimerAbstract();
+        private Timerok m_Timer = new Timerok();
 
-        private void Start()
+        protected void Start()
         {
 
         }
@@ -42,7 +42,7 @@ namespace AbstractCode
         /// </summary>
         /// <param name="spawnObject">Обьект,который спавним.</param>
         /// <param name="spawnPoint">Точка, где спавним.</param>
-        private void SpawnObjectOnSpawnPoint(GameObject spawnObject, Transform spawnPoint)
+        protected void SpawnObjectOnSpawnPoint(GameObject spawnObject, Transform spawnPoint)
         {
             GameObject m_SpawnObject = Instantiate(spawnObject, spawnPoint);
             m_SpawnObject.transform.position = new Vector3(spawnPoint.position.x,

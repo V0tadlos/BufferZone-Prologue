@@ -5,14 +5,14 @@ namespace AbstractCode
     /// <summary>
     /// Код для создания и удаления еффектов, префабов и тд.
     /// </summary>
-    public class ImpactEffectAbstract : MonoBehaviour
+    public abstract class ImpactEffectAbstract : MonoBehaviour
     {
         [Header("ImpactEffectAbstract.")]
         [Header("Время жизни обьекта.")]
         [SerializeField] private float m_Lifetime;
 
         [Header("Таймер.")]
-        private TimerAbstract m_Timer = new TimerAbstract();
+        private Timerok m_Timer = new Timerok();
 
         private void Update()
         {
