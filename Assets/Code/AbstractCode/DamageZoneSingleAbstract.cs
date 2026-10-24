@@ -8,7 +8,7 @@ namespace AbstractCode
     [RequireComponent(typeof(Collider))]
     public abstract class DamageZoneSingleAbstract : MonoBehaviour
     {
-        [Header("DamageZoneAbstract.")]
+        [Header("DamageZoneSingleAbstract.")]
 
         [Header("Кол-во урона в зоне.")]
         [SerializeField] private int m_Damage;
