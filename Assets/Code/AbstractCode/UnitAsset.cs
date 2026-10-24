@@ -9,12 +9,12 @@ namespace AbstractCode
         
     public sealed class UnitAsset : ScriptableObject
     {
-        [Header("UnitAssetAbstract.")]
+        [Header("UnitAsset.")]
 
         [Header("Объект игнорирует повреждения.")]
         public bool indestructible;
 
-        [Header("Жизни.")]
+        [Header("Хитпоинты.")]
         public int hitPoints = 1;
 
         [Header("Броня.")]

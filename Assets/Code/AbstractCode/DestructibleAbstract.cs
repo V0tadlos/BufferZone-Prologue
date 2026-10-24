@@ -58,15 +58,24 @@ namespace  AbstractCode
             GetParametersFromAsset(asset);
             m_CurrentHitPoints = m_HitPoints;
         }
+        /// <summary>
+        /// Делает бессмертным, неуничтожаемым.
+        /// </summary>
         public void SetIndestructibleOn()
         {
             m_Indestructible = true;
         }
+        /// <summary>
+        /// Выключает бессмертие, неучтожаемость.
+        /// </summary>
         public void SetIndestructibleOff()
         {
             m_Indestructible = false;
         }
-
+        /// <summary>
+        /// Ловит урон.
+        /// </summary>
+        /// <param name="damage">Количество урона.</param>
         public void ApplyDamage(int damage)
         {
             if (m_Indestructible == true)
@@ -85,13 +94,19 @@ namespace  AbstractCode
                 OnDeath();
             }
         }
-
+        /// <summary>
+        /// Добавляет хитпоинты.
+        /// </summary>
+        /// <param name="hp">Количество хитпоинтов.</param>
         public void AddHitPoints(int hp)
         {
             //m_CurrentHitPoints = (int)Mathf.Clamp(m_CurrentHitPoints + hp, 0, m_HitPoints);
             m_CurrentHitPoints = m_CurrentHitPoints + hp; 
         }
 
+        /// <summary>
+        /// Смерть обьекта. 
+        /// </summary>
         protected virtual void OnDeath()
         {
             if (m_ExplosionPrefab != null)
@@ -105,6 +120,10 @@ namespace  AbstractCode
             m_EventOnDeath?.Invoke();
         }
 
+        /// <summary>
+        /// Берет параметры этого обьекта из ассета.
+        /// </summary>
+        /// <param name="asset">Ассет обьекта с параметрами.</param>
         protected void GetParametersFromAsset(UnitAsset asset)
         {
             m_Indestructible = asset.indestructible;

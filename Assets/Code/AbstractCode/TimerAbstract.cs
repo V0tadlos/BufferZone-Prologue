@@ -5,6 +5,11 @@ namespace AbstractCode
 {
     public class TimerAbstract 
     {
+        /// <summary>
+        /// ТАймер для всяких нужд.
+        /// </summary>
+        /// <param name="time">Время, которое нужно засечь</param>
+        /// <returns></returns>
         public float Timer(float time)
         {
             //m_TimeSpawnDelay = m_Timer.Timer(m_TimeSpawnDelay); пользоваться так.

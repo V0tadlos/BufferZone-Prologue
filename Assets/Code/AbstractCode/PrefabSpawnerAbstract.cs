@@ -37,12 +37,17 @@ namespace AbstractCode
             }
         }
 
+        /// <summary>
+        /// Спавнит обьект в точке спавна.
+        /// </summary>
+        /// <param name="spawnObject">Обьект,который спавним.</param>
+        /// <param name="spawnPoint">Точка, где спавним.</param>
         private void SpawnObjectOnSpawnPoint(GameObject spawnObject, Transform spawnPoint)
         {
             GameObject m_SpawnObject = Instantiate(spawnObject, spawnPoint);
             m_SpawnObject.transform.position = new Vector3(spawnPoint.position.x,
-                spawnPoint.position.y,
-                spawnPoint.position.z);
+                                                            spawnPoint.position.y,
+                                                                spawnPoint.position.z);
             m_SpawnObject.transform.parent = null;
             Destroy(spawnPoint.gameObject);
         }
