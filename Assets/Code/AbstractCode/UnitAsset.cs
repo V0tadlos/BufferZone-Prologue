@@ -34,6 +34,8 @@ namespace AbstractCode
 
         [Header("Скорость бега.")]
         public float moveRunningSpeed = 1;
+        [Header("Высота прыжка.")]
+        public float jumpHeight = 1;
     }
 }
 

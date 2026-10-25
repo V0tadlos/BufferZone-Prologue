@@ -12,17 +12,29 @@ namespace BufferZonePrologue
         [Header("PlayerInputActions.")]
         AutoPlayerInputActions m_PlayerInputActions;//Скрипт управления
 
+        [Header("Ассет с настройками персонажа.")]
         [SerializeField] private UnitAsset m_UnitAsset;
         private float m_PlayerWalkingSpeed;
-        //TODO: Нереализован бег персонажа, скорость которого берем из UnitAsset
 
-        [SerializeField] private Animator m_Animator;
+        private Animator m_Animator;
+
+        //TODO: Нереализован бег персонажа, скорость которого берем из UnitAsset
         private float m_PlayerRunningSpeed;
+
+        private float m_JumpHeight;
+        private Rigidbody m_Rigidbody;
+
         private void Awake()
         {
             m_Animator = GetComponent<Animator>();
+            m_Rigidbody = GetComponent<Rigidbody>();
+
             m_PlayerWalkingSpeed = m_UnitAsset.moveWalkingSpeed;
+
             m_PlayerRunningSpeed = m_UnitAsset.moveRunningSpeed;
+
+            m_JumpHeight = m_UnitAsset.jumpHeight;
+
             m_PlayerInputActions = new AutoPlayerInputActions();
 
         }
@@ -42,26 +54,37 @@ namespace BufferZonePrologue
             m_PlayerInputActions.Enable();
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
             PlayerControl();
         }
 
         private void PlayerControl()
         {
-            float speedLR = 0;
-            float speedUD = 0;
-            bool IsMoving;
-
             //левоПраво
-            speedLR = m_PlayerInputActions.Keyboard.MoveUpDown.ReadValue<float>();
-            gameObject.transform.Translate(new Vector3(0, 0, (speedLR / 100) * m_PlayerWalkingSpeed));//x,y,z
+            float speedLR = m_PlayerInputActions.Keyboard.MoveUpDown.ReadValue<float>();
 
             //вверхВниз
-            speedUD = m_PlayerInputActions.Keyboard.MoveLeftRight.ReadValue<float>();
-            gameObject.transform.Translate(new Vector3((speedUD / 100) * m_PlayerWalkingSpeed, 0, 0));//x,y,z
+            float speedUD = m_PlayerInputActions.Keyboard.MoveLeftRight.ReadValue<float>();
 
-            switch ((LR: speedLR, UD: speedUD))
+            //Вектор направления движения.
+            Vector3 moveDirection = new Vector3(speedUD, 0f, speedLR);
+
+            //Нормализуем вектор для движения по двум осям.
+            //magnitude - длина вектора, выраженная одним числом
+            //Normalize делает длину вектора равной 1.
+            if (moveDirection.magnitude > 1f)
+            {
+                moveDirection.Normalize();
+            }
+
+            //Применяем движение.
+            Vector3 translation = moveDirection * m_PlayerWalkingSpeed * Time.fixedDeltaTime;
+            gameObject.transform.Translate(translation);
+
+            bool IsMoving;
+
+            switch (LR: speedLR, UD: speedUD)
             {
                 case (LR: > 0, UD: 0):
                     IsMoving = true;
@@ -93,9 +116,8 @@ namespace BufferZonePrologue
             }
 
             //прыжок
-            float jumpHeight;
+            float jumpHeight = m_PlayerInputActions.Keyboard.MoveJump.ReadValue<float>();
 
-            jumpHeight = m_PlayerInputActions.Keyboard.MoveJump.ReadValue<float>();
             gameObject.transform.Translate(new Vector3(0, (jumpHeight / 10), 0));//x,y,z
         }
     }
