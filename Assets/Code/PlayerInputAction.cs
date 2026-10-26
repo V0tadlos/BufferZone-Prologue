@@ -179,9 +179,6 @@ namespace BufferZonePrologue
             }
             //Сбрасываем флаг прыжка.
             jump = false;
-
-
-
         }
     }
 }
