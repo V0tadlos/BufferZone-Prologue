@@ -14,20 +14,37 @@ namespace BufferZonePrologue
 
         [Header("Ассет с настройками персонажа.")]
         [SerializeField] private UnitAsset m_UnitAsset;
+
+        [Header("Скорость ходьбы персонажа.")]
         private float m_PlayerWalkingSpeed;
 
+        [Header("Скорость бега персонажа.")]
+        private float m_PlayerRunningSpeed;
+
+        [Header("Аниматор персонажа.")]
         private Animator m_Animator;
 
         //TODO: Нереализован бег персонажа, скорость которого берем из UnitAsset
-        private float m_PlayerRunningSpeed;
 
+        [Header("Высота прыжка персонажа.")]
         private float m_JumpHeight;
+
+        [Header("Rigidbody персонажа.")]
         private Rigidbody m_Rigidbody;
+
+        [Header("Проверка земли.")]
+        private GroundCheck m_GroundCheck;
+
+        [Header("Переменные для ввода.")]
+        private float speedLR;
+        private float speedUD;
+        private bool jump;
 
         private void Awake()
         {
             m_Animator = GetComponent<Animator>();
             m_Rigidbody = GetComponent<Rigidbody>();
+            m_GroundCheck = GetComponentInChildren<GroundCheck>();
 
             m_PlayerWalkingSpeed = m_UnitAsset.moveWalkingSpeed;
 
@@ -37,6 +54,24 @@ namespace BufferZonePrologue
 
             m_PlayerInputActions = new AutoPlayerInputActions();
 
+        }
+
+        private void Update()
+        {
+            //прыжок
+            /*Для Новой системы ввода (New Input System) правильный подход для одиночных действий
+             * (прыжок, выстрел, удар) — использовать свойство .triggered вместо ReadValue<float>().*/
+            if (m_PlayerInputActions.Keyboard.MoveJump.triggered)
+            {
+                //Флаг прыжка.
+                jump = true;
+            }
+
+            //левоПраво
+            speedLR = m_PlayerInputActions.Keyboard.MoveUpDown.ReadValue<float>();
+
+            //вверхВниз
+            speedUD = m_PlayerInputActions.Keyboard.MoveLeftRight.ReadValue<float>();
         }
 
         /// <summary>
@@ -61,13 +96,9 @@ namespace BufferZonePrologue
 
         private void PlayerControl()
         {
-            //левоПраво
-            float speedLR = m_PlayerInputActions.Keyboard.MoveUpDown.ReadValue<float>();
 
-            //вверхВниз
-            float speedUD = m_PlayerInputActions.Keyboard.MoveLeftRight.ReadValue<float>();
 
-            //Вектор направления движения.
+            //Вектор направления движения.Переменные speedUD и speedLR перенес вверх в Update.
             Vector3 moveDirection = new Vector3(speedUD, 0f, speedLR);
 
             //Нормализуем вектор для движения по двум осям.
@@ -84,25 +115,39 @@ namespace BufferZonePrologue
 
             bool IsMoving;
 
-            switch (LR: speedLR, UD: speedUD)
+            switch (speedLR, speedUD)
             {
-                case (LR: > 0, UD: 0):
+                case (speedLR: > 0, speedUD: 0):
                     IsMoving = true;
                     m_Animator.SetBool("IsRunForward", IsMoving);
                     break;
-                case (LR: < 0, UD: 0):
+                case (speedLR: < 0, speedUD: 0):
                     IsMoving = true;
                     m_Animator.SetBool("IsRunBack", IsMoving);
                     break;
-
-
-                case (LR: 0, UD: < 0):
+                case (speedLR: 0, speedUD: < 0):
                     IsMoving = true;
                     m_Animator.SetBool("IsRunUp", IsMoving);
                     break;
-                case (LR:  0, UD: > 0):
+                case (speedLR:  0, speedUD: > 0):
                     IsMoving = true;
                     m_Animator.SetBool("IsRunDown", IsMoving);
+                    break;
+                case (speedLR: > 0, speedUD: > 0):
+                    IsMoving = true;
+                    m_Animator.SetBool("IsRunForward", IsMoving);
+                    break;
+                case (speedLR: < 0, speedUD: < 0):
+                    IsMoving = true;
+                    m_Animator.SetBool("IsRunBack", IsMoving);
+                    break;
+                case (speedLR: > 0, speedUD: < 0):
+                    IsMoving = true;
+                    m_Animator.SetBool("IsRunForward", IsMoving);
+                    break;
+                case (speedLR: < 0, speedUD: > 0):
+                    IsMoving = true;
+                    m_Animator.SetBool("IsRunBack", IsMoving);
                     break;
 
 
@@ -116,9 +161,27 @@ namespace BufferZonePrologue
             }
 
             //прыжок
-            float jumpHeight = m_PlayerInputActions.Keyboard.MoveJump.ReadValue<float>();
+            if (m_GroundCheck != null)
+            {
+                if (m_GroundCheck.m_IsGrounderPublic == true && jump == true)
+                {
+                    // Сбрасываем текущую вертикальную скорость падения/движения по Y перед толчком,
+                    // чтобы прыжок всегда был стабильным и одинаковым по высоте
+                    m_Rigidbody.linearVelocity =
+                        new Vector3(m_Rigidbody.linearVelocity.x, 0f, m_Rigidbody.linearVelocity.z);
+                    m_Rigidbody.AddForce(Vector3.up * m_JumpHeight * m_Rigidbody.mass, ForceMode.Impulse);
+                }
 
-            gameObject.transform.Translate(new Vector3(0, (jumpHeight / 10), 0));//x,y,z
+            }
+            else
+            {
+                Debug.Log("Маркер проверки земли с дочернего обьекта GrounCheck не подцепился.");
+            }
+            //Сбрасываем флаг прыжка.
+            jump = false;
+
+
+
         }
     }
 }

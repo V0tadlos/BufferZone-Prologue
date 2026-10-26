@@ -10,6 +10,7 @@ namespace AbstractCode
     {
         [Header("GroundCheckAbstract.")]
         protected bool m_IsGrounded;
+        public bool m_IsGrounderPublic => m_IsGrounded;
         //protected Collider m_GroundCheckCollider;
 
         protected void OnTriggerEnter(Collider collision)
@@ -21,7 +22,6 @@ namespace AbstractCode
                 return;
             }
 
-            print("Voshol" + collision);
             if (collision.transform.root != this.transform.root)
             {
                 m_IsGrounded = true;
@@ -37,7 +37,6 @@ namespace AbstractCode
                 return;
             }
 
-            print("stay" + collision);
             if (collision.transform.root != this.transform.root)
             {
                 m_IsGrounded = true;
@@ -52,7 +51,6 @@ namespace AbstractCode
                 return;
             }
 
-            print("exit" + collision);
             if (collision.transform.root != this.transform.root)
             {
                 m_IsGrounded = false;

@@ -23,9 +23,9 @@ namespace BufferZonePrologue
             base.Start();
         }
 
-        public new void Update()
+        public new void FixedUpdate()
         {
-            base.Update();
+            base.FixedUpdate();
             if(m_IsPlayerSpawn == false)
             {
                 m_Delay = timer.Timer(m_Delay);

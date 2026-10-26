@@ -27,7 +27,7 @@ namespace AbstractCode
         /// <summary>
         /// Отправляем камеру за персонажем.
         /// </summary>
-        protected void Update()
+        protected void FixedUpdate()
         {
             if(m_PlayerPrefab != null)
             {
