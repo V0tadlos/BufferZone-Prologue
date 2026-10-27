@@ -2594,9 +2594,11 @@ GameObject:
   - component: {fileID: 4031623624627186653}
   - component: {fileID: 3844169323524055217}
   - component: {fileID: -140978021705253262}
+  - component: {fileID: 5224230794191865596}
   - component: {fileID: 7542308796542640167}
   - component: {fileID: -178540047821936915}
-  - component: {fileID: 5224230794191865596}
+  - component: {fileID: 4687674654145215192}
+  - component: {fileID: -3755017402307630328}
   m_Layer: 0
   m_Name: BorisSVolosami
   m_TagString: Untagged
@@ -2675,6 +2677,29 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!136 &5224230794191865596
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8383336308164561657}
+  m_Material: {fileID: 13400000, guid: 63a7b0984c56c9e449b6e4b68c6d0538, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.69
+  m_Height: 2.2910514
+  m_Direction: 1
+  m_Center: {x: -0.02178502, y: 0.96733403, z: 0.1551019}
 --- !u!114 &7542308796542640167
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2706,29 +2731,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.PlayerInputAction
   m_UnitAsset: {fileID: 11400000, guid: a0d9b63cb204b924ea6cba41f5ff28b1, type: 2}
---- !u!136 &5224230794191865596
-CapsuleCollider:
+--- !u!114 &4687674654145215192
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8383336308164561657}
-  m_Material: {fileID: 13400000, guid: 63a7b0984c56c9e449b6e4b68c6d0538, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.69
-  m_Height: 2.2910514
-  m_Direction: 1
-  m_Center: {x: -0.02178502, y: 0.96733403, z: 0.1551019}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3f814ceafc128747a94d707b22863fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.PlayerAnimatorController
+--- !u!114 &-3755017402307630328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8383336308164561657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d71d7df6f187dd941a055b6fcaccb773, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.ViewController
+  m_LooksToTheRightEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LooksToTheLeftEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &8383808641321953966
 GameObject:
   m_ObjectHideFlags: 0
