@@ -1,9 +1,11 @@
-using UnityEngine;
+using AbstractCode;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine.InputSystem;
+using UnityEngine;
 using UnityEngine.Events;
-using AbstractCode;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using static AbstractCode.ViewControllerAbstract;
 
 namespace BufferZonePrologue
 {
@@ -45,6 +47,8 @@ namespace BufferZonePrologue
         private bool m_JumpVvod;
         public bool JumpVvod => m_JumpVvod;
 
+        //Контроллер, который следит за направлением персонажа.
+        private ViewController m_ViewController;
         private void Awake()
         {
             m_Rigidbody = GetComponent<Rigidbody>();
@@ -58,6 +62,7 @@ namespace BufferZonePrologue
 
             m_PlayerInputActions = new AutoPlayerInputActions();
 
+            m_ViewController = GetComponent<ViewController>();
         }
 
         private void Update()
@@ -78,6 +83,10 @@ namespace BufferZonePrologue
             m_SpeedUDVvod = m_PlayerInputActions.Keyboard.MoveLeftRight.ReadValue<float>();
         }
 
+        private void FixedUpdate()
+        {
+            PlayerControl();
+        }
         /// <summary>
         /// Отключаем управление
         /// </summary>
@@ -92,18 +101,22 @@ namespace BufferZonePrologue
         {
             m_PlayerInputActions.Enable();
         }
-
-        private void FixedUpdate()
-        {
-            PlayerControl();
-        }
-
+      
         private void PlayerControl()
         {
+            Vector3 moveDirection = new Vector3();
+            if (m_ViewController.CurrentDirection == m_Direction.Right)
+            {
+                //Вектор направления движения.Переменные m_SpeedUDVvod и m_SpeedLRVvod перенес вверх в Update.
+                moveDirection = new Vector3(m_SpeedUDVvod, 0f, m_SpeedLRVvod);
+            }
 
-
-            //Вектор направления движения.Переменные m_SpeedUDVvod и m_SpeedLRVvod перенес вверх в Update.
-            Vector3 moveDirection = new Vector3(m_SpeedUDVvod, 0f, m_SpeedLRVvod);
+            if(m_ViewController.CurrentDirection == m_Direction.Left)
+            {
+                //Вектор направления движения.Переменные m_SpeedUDVvod и m_SpeedLRVvod перенес вверх в Update.
+                moveDirection = new Vector3(-m_SpeedUDVvod, 0f, -m_SpeedLRVvod);
+            }
+           
 
             //Нормализуем вектор для движения по двум осям.
             //magnitude - длина вектора, выраженная одним числом
@@ -116,7 +129,6 @@ namespace BufferZonePrologue
             //Применяем движение.
             Vector3 translation = moveDirection * m_PlayerWalkingSpeed * Time.fixedDeltaTime;
             gameObject.transform.Translate(translation);
-
 
             //прыжок
             if (m_GroundCheck != null)
@@ -137,6 +149,11 @@ namespace BufferZonePrologue
             }
             //Сбрасываем флаг прыжка.
             m_JumpVvod = false; 
+
+            if(m_ViewController != null)
+            {
+                m_ViewController.CheckRotation(m_SpeedLRVvod);
+            }
         }
     }
 }

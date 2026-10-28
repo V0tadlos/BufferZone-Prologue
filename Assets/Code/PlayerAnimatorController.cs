@@ -39,10 +39,10 @@ namespace BufferZonePrologue
                     IsMoving = true;
                     m_Animator.SetBool("IsRunForward", IsMoving);
                     break;
-                case (m_SpeedLRVvod: < 0, m_SpeedUDVvod: 0):
+                /*case (m_SpeedLRVvod: < 0, m_SpeedUDVvod: 0):
                     IsMoving = true;
                     m_Animator.SetBool("IsRunBack", IsMoving);
-                    break;
+                    break;*/
                 case (m_SpeedLRVvod: 0, m_SpeedUDVvod: < 0):
                     IsMoving = true;
                     m_Animator.SetBool("IsRunUp", IsMoving);
@@ -55,24 +55,24 @@ namespace BufferZonePrologue
                     IsMoving = true;
                     m_Animator.SetBool("IsRunForward", IsMoving);
                     break;
-                case (m_SpeedLRVvod: < 0, m_SpeedUDVvod: < 0):
+                /*case (m_SpeedLRVvod: < 0, m_SpeedUDVvod: < 0):
                     IsMoving = true;
                     m_Animator.SetBool("IsRunBack", IsMoving);
-                    break;
+                    break;*/
                 case (m_SpeedLRVvod: > 0, m_SpeedUDVvod: < 0):
                     IsMoving = true;
                     m_Animator.SetBool("IsRunForward", IsMoving);
                     break;
-                case (m_SpeedLRVvod: < 0, m_SpeedUDVvod: > 0):
+                /*case (m_SpeedLRVvod: < 0, m_SpeedUDVvod: > 0):
                     IsMoving = true;
                     m_Animator.SetBool("IsRunBack", IsMoving);
-                    break;
+                    break;*/
 
 
                 default:
                     IsMoving = false;
                     m_Animator.SetBool("IsRunForward", IsMoving);
-                    m_Animator.SetBool("IsRunBack", IsMoving);
+                    //m_Animator.SetBool("IsRunBack", IsMoving);
                     m_Animator.SetBool("IsRunUp", IsMoving);
                     m_Animator.SetBool("IsRunDown", IsMoving);
                     break;

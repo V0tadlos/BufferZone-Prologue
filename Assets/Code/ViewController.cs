@@ -6,9 +6,6 @@ namespace BufferZonePrologue
 {
     public class ViewController : ViewControllerAbstract
     {
-        private new void Update()
-        {
-            base.Update();
-        }
+
     }
 }

@@ -10,18 +10,11 @@ namespace AbstractCode
     public class ViewControllerAbstract : MonoBehaviour
     {
         [Header("ViewControllerAbstract.")]
-        protected Vector3 m_Forward;
-        protected float m_DotRight;
-        protected float m_DotLeft;
 
-        [Header("Событие при повороте направо.")]
-        [SerializeField] protected UnityEvent m_LooksToTheRightEvent = new UnityEvent();
-
-        [Header("Событие при повороте налево.")]
-        [SerializeField] protected UnityEvent m_LooksToTheLeftEvent = new UnityEvent();
+        protected Rigidbody m_Rigidbody;
 
         //виды поворотов.
-        protected enum m_Direction
+        public enum m_Direction
         {
             None,
             Right,
@@ -29,38 +22,37 @@ namespace AbstractCode
         }
         //корректное
         protected m_Direction m_CurrentDirection = m_Direction.None;
+        public m_Direction CurrentDirection => m_CurrentDirection;
 
-        protected void Update()
+        private void Awake()
         {
-            //направление взгляда.
-            m_Forward = transform.forward;
-
-            //сравниваем с глобальными "right"
-            m_DotRight = Vector3.Dot(m_Forward, Vector3.right);
-
-            //сравниваем с глобальными "left"
-            m_DotLeft = Vector3.Dot(m_Forward, Vector3.left);
-
-            if(m_DotRight > 0.7f)
+            m_Rigidbody = GetComponent<Rigidbody>();
+        }
+        /// <summary>
+        /// Метод для указания направления движения и поворота персонажа.
+        /// </summary>
+        /// <param name="input"></param>
+        public void CheckRotation(float input)
+        {
+            if(input > 0.1f)
             {
-                if(m_CurrentDirection != m_Direction.Right)
+                if (m_CurrentDirection != m_Direction.Right)
                 {
                     m_CurrentDirection = m_Direction.Right;
-                    m_LooksToTheRightEvent.Invoke();
-                    print(m_CurrentDirection);
+                    transform.rotation = Quaternion.Euler(0f, 90f, 0f);
+                    m_Rigidbody.rotation = transform.rotation;
+                    print("R");
                 }
             }
-            if (m_DotLeft > 0.7f)
+            if(input < -0.1f)
             {
                 if (m_CurrentDirection != m_Direction.Left)
                 {
                     m_CurrentDirection = m_Direction.Left;
-                    m_LooksToTheLeftEvent.Invoke();
-                    print(m_CurrentDirection);
+                    transform.rotation = Quaternion.Euler(0f, 270f, 0f);
+                    m_Rigidbody.rotation = transform.rotation;
+                    print("L");
                 }
-            } else
-            {
-                print(m_CurrentDirection);
             }
         }
     }
