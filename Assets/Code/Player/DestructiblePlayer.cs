@@ -3,7 +3,7 @@ using AbstractCode;
 
 namespace BufferZonePrologue
 {
-    public class Destructible : DestructibleAbstract
+    public class DestructiblePlayer : DestructibleAbstract
     {
 
     }

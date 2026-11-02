@@ -2595,7 +2595,7 @@ GameObject:
   - component: {fileID: 3844169323524055217}
   - component: {fileID: -140978021705253262}
   - component: {fileID: 5224230794191865596}
-  - component: {fileID: 7542308796542640167}
+  - component: {fileID: -4272944226743028960}
   - component: {fileID: -178540047821936915}
   - component: {fileID: 4687674654145215192}
   - component: {fileID: -3755017402307630328}
@@ -2700,7 +2700,7 @@ CapsuleCollider:
   m_Height: 2.2910514
   m_Direction: 1
   m_Center: {x: -0.02178502, y: 0.96733403, z: 0.1551019}
---- !u!114 &7542308796542640167
+--- !u!114 &-4272944226743028960
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2709,9 +2709,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8383336308164561657}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e8b13129d886a4439aa8bc037f8970e, type: 3}
+  m_Script: {fileID: 11500000, guid: cc69446b08920b7459b494731fe2a4a9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.Destructible
+  m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.DestructiblePlayer
   asset: {fileID: 11400000, guid: a0d9b63cb204b924ea6cba41f5ff28b1, type: 2}
   m_EventOnDeath:
     m_PersistentCalls:
@@ -2755,12 +2755,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d71d7df6f187dd941a055b6fcaccb773, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.ViewController
-  m_LooksToTheRightEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_LooksToTheLeftEvent:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &8383808641321953966
 GameObject:
   m_ObjectHideFlags: 0

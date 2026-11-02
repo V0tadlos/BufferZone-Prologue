@@ -77,10 +77,10 @@ namespace BufferZonePrologue
             }
 
             //левоПраво
-            m_SpeedLRVvod = m_PlayerInputActions.Keyboard.MoveUpDown.ReadValue<float>();
+            m_SpeedLRVvod = m_PlayerInputActions.Keyboard.MoveLeftRight.ReadValue<float>(); 
 
             //вверхВниз
-            m_SpeedUDVvod = m_PlayerInputActions.Keyboard.MoveLeftRight.ReadValue<float>();
+            m_SpeedUDVvod = m_PlayerInputActions.Keyboard.MoveUpDown.ReadValue<float>();
         }
 
         private void FixedUpdate()
@@ -108,13 +108,13 @@ namespace BufferZonePrologue
             if (m_ViewController.CurrentDirection == m_Direction.Right)
             {
                 //Вектор направления движения.Переменные m_SpeedUDVvod и m_SpeedLRVvod перенес вверх в Update.
-                moveDirection = new Vector3(m_SpeedUDVvod, 0f, m_SpeedLRVvod);
+                moveDirection = new Vector3(-m_SpeedUDVvod, 0f, m_SpeedLRVvod);
             }
 
             if(m_ViewController.CurrentDirection == m_Direction.Left)
             {
                 //Вектор направления движения.Переменные m_SpeedUDVvod и m_SpeedLRVvod перенес вверх в Update.
-                moveDirection = new Vector3(-m_SpeedUDVvod, 0f, -m_SpeedLRVvod);
+                moveDirection = new Vector3(m_SpeedUDVvod, 0f, -m_SpeedLRVvod);
             }
            
 

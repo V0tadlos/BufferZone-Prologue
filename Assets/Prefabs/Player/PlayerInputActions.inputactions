@@ -7,7 +7,7 @@
             "id": "4f09301e-6bac-4865-8d08-a191c374ce8e",
             "actions": [
                 {
-                    "name": "MoveLeftRight",
+                    "name": "MoveUpDown",
                     "type": "Value",
                     "id": "4ed1d8c8-af9f-4404-b18f-296e91fb50a1",
                     "expectedControlType": "Axis",
@@ -16,7 +16,7 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "MoveUpDown",
+                    "name": "MoveLeftRight",
                     "type": "Value",
                     "id": "8e5f950a-5d52-456e-9020-e409a663a815",
                     "expectedControlType": "Axis",
@@ -36,46 +36,46 @@
             ],
             "bindings": [
                 {
-                    "name": "1D Axis(D,A)",
+                    "name": "1D Axis(W,S)",
                     "id": "b1785072-cc6c-46b0-ab3c-bebcaa5d8308",
                     "path": "1DAxis",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MoveLeftRight",
+                    "action": "MoveUpDown",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "Positive",
                     "id": "15acf576-cb49-4753-bb88-95b99e10f20d",
-                    "path": "<Keyboard>/s",
+                    "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MoveLeftRight",
+                    "action": "MoveUpDown",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
                     "name": "Negative",
                     "id": "6f0ccb81-1146-4169-bcc9-181e77680270",
-                    "path": "<Keyboard>/w",
+                    "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MoveLeftRight",
+                    "action": "MoveUpDown",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "1D Axis(W,S)",
+                    "name": "1D Axis(D,A)",
                     "id": "07e5bc6c-55e9-460d-8818-e26ece7b298e",
                     "path": "1DAxis",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MoveUpDown",
+                    "action": "MoveLeftRight",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
@@ -86,7 +86,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MoveUpDown",
+                    "action": "MoveLeftRight",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -97,7 +97,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MoveUpDown",
+                    "action": "MoveLeftRight",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },

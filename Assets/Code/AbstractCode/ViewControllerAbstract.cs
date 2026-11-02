@@ -41,7 +41,6 @@ namespace AbstractCode
                     m_CurrentDirection = m_Direction.Right;
                     transform.rotation = Quaternion.Euler(0f, 90f, 0f);
                     m_Rigidbody.rotation = transform.rotation;
-                    print("R");
                 }
             }
             if(input < -0.1f)
@@ -51,7 +50,6 @@ namespace AbstractCode
                     m_CurrentDirection = m_Direction.Left;
                     transform.rotation = Quaternion.Euler(0f, 270f, 0f);
                     m_Rigidbody.rotation = transform.rotation;
-                    print("L");
                 }
             }
         }
