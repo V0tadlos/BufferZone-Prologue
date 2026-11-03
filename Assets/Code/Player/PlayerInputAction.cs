@@ -37,6 +37,7 @@ namespace BufferZonePrologue
 
         //Проверка земли.
         private GroundCheck m_GroundCheck;
+        public GroundCheck GroundCheck => m_GroundCheck;
 
         //Переменные для ввода.
         private float m_SpeedLRVvod;
@@ -133,15 +134,34 @@ namespace BufferZonePrologue
             //прыжок
             if (m_GroundCheck != null)
             {
-                if (m_GroundCheck.m_IsGrounderPublic == true && m_JumpVvod == true)
+                switch(m_GroundCheck.m_IsGroundedPublic, m_JumpVvod)
                 {
-                    // Сбрасываем текущую вертикальную скорость падения/движения по Y перед толчком,
-                    // чтобы прыжок всегда был стабильным и одинаковым по высоте
-                    m_Rigidbody.linearVelocity =
-                        new Vector3(m_Rigidbody.linearVelocity.x, 0f, m_Rigidbody.linearVelocity.z);
-                    m_Rigidbody.AddForce(Vector3.up * m_JumpHeight * m_Rigidbody.mass, ForceMode.Impulse);
-                }
+                    case (true, true):
 
+                        // Сбрасываем текущую вертикальную скорость падения/движения по Y перед толчком,
+                        // чтобы прыжок всегда был стабильным и одинаковым по высоте
+                        m_Rigidbody.linearVelocity =
+                            new Vector3(m_Rigidbody.linearVelocity.x, 0f, m_Rigidbody.linearVelocity.z);
+                        m_Rigidbody.AddForce(Vector3.up * m_JumpHeight * m_Rigidbody.mass, ForceMode.Impulse);
+                        if (m_ViewController.CurrentDirection == m_Direction.Right)
+                        {
+                            m_Rigidbody.AddForce(Vector3.right * (m_JumpHeight/2) * m_Rigidbody.mass, ForceMode.Impulse);
+                        }
+                        if (m_ViewController.CurrentDirection == m_Direction.Left)
+                        {
+                            m_Rigidbody.AddForce(Vector3.left * (m_JumpHeight / 2) * m_Rigidbody.mass, ForceMode.Impulse);
+                        }
+                        break;
+
+                    case (true, false):
+                        OnEnable();
+                        break;
+
+                    case (false, false):
+                        OnDisable();
+                        break;
+
+                }
             }
             else
             {

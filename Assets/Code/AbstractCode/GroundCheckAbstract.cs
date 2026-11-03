@@ -10,7 +10,7 @@ namespace AbstractCode
     {
         [Header("GroundCheckAbstract.")]
         protected bool m_IsGrounded;
-        public bool m_IsGrounderPublic => m_IsGrounded;
+        public bool m_IsGroundedPublic => m_IsGrounded;
         //protected Collider m_GroundCheckCollider;
 
         protected void OnTriggerEnter(Collider collision)
