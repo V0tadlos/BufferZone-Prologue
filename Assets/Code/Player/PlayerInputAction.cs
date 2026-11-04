@@ -36,8 +36,8 @@ namespace BufferZonePrologue
         private Rigidbody m_Rigidbody;
 
         //Проверка земли.
-        private GroundCheck m_GroundCheck;
-        public GroundCheck GroundCheck => m_GroundCheck;
+        private GroundCheck m_GroundChecking;
+        public GroundCheck GroundChecking => m_GroundChecking;
 
         //Переменные для ввода.
         private float m_SpeedLRVvod;
@@ -45,15 +45,16 @@ namespace BufferZonePrologue
         private float m_SpeedUDVvod;
         public float SpeedUDVvod => m_SpeedUDVvod;
 
-        private bool m_JumpVvod;
-        public bool JumpVvod => m_JumpVvod;
+        public UnityEvent m_JumpVvod;
+        
 
         //Контроллер, который следит за направлением персонажа.
         private ViewController m_ViewController;
         private void Awake()
         {
             m_Rigidbody = GetComponent<Rigidbody>();
-            m_GroundCheck = GetComponentInChildren<GroundCheck>();
+
+            m_GroundChecking = GetComponentInChildren<GroundCheck>();
 
             m_PlayerWalkingSpeed = m_UnitAsset.moveWalkingSpeed;
 
@@ -64,6 +65,8 @@ namespace BufferZonePrologue
             m_PlayerInputActions = new AutoPlayerInputActions();
 
             m_ViewController = GetComponent<ViewController>();
+
+            m_JumpVvod.AddListener(JumpControl);
         }
 
         private void Update()
@@ -73,8 +76,7 @@ namespace BufferZonePrologue
              * (прыжок, выстрел, удар) — использовать свойство .triggered вместо ReadValue<float>().*/
             if (m_PlayerInputActions.Keyboard.MoveJump.triggered)
             {
-                //Флаг прыжка.
-                m_JumpVvod = true;
+                m_JumpVvod.Invoke();
             }
 
             //левоПраво
@@ -87,7 +89,14 @@ namespace BufferZonePrologue
         private void FixedUpdate()
         {
             PlayerControl();
+            
         }
+
+        private void OnDestroy()
+        {
+            m_JumpVvod.RemoveListener(JumpControl);
+        }
+
         /// <summary>
         /// Отключаем управление
         /// </summary>
@@ -131,12 +140,19 @@ namespace BufferZonePrologue
             Vector3 translation = moveDirection * m_PlayerWalkingSpeed * Time.fixedDeltaTime;
             gameObject.transform.Translate(translation);
 
-            //прыжок
-            if (m_GroundCheck != null)
+            if(m_ViewController != null)
             {
-                switch(m_GroundCheck.m_IsGroundedPublic, m_JumpVvod)
+                m_ViewController.CheckRotation(m_SpeedLRVvod);
+            }
+        }
+        private void JumpControl()
+        {
+            //прыжок
+            if (m_GroundChecking != null)
+            {
+                switch (m_GroundChecking.m_IsGroundedPublic)
                 {
-                    case (true, true):
+                    case (true):
 
                         // Сбрасываем текущую вертикальную скорость падения/движения по Y перед толчком,
                         // чтобы прыжок всегда был стабильным и одинаковым по высоте
@@ -145,19 +161,18 @@ namespace BufferZonePrologue
                         m_Rigidbody.AddForce(Vector3.up * m_JumpHeight * m_Rigidbody.mass, ForceMode.Impulse);
                         if (m_ViewController.CurrentDirection == m_Direction.Right)
                         {
-                            m_Rigidbody.AddForce(Vector3.right * (m_JumpHeight/2) * m_Rigidbody.mass, ForceMode.Impulse);
+                            m_Rigidbody.AddForce(Vector3.right * (m_JumpHeight / 2) * m_Rigidbody.mass, ForceMode.Impulse);
                         }
                         if (m_ViewController.CurrentDirection == m_Direction.Left)
                         {
                             m_Rigidbody.AddForce(Vector3.left * (m_JumpHeight / 2) * m_Rigidbody.mass, ForceMode.Impulse);
                         }
-                        break;
-
-                    case (true, false):
                         OnEnable();
                         break;
 
-                    case (false, false):
+
+
+                    case (false):
                         OnDisable();
                         break;
 
@@ -166,13 +181,6 @@ namespace BufferZonePrologue
             else
             {
                 Debug.Log("Маркер проверки земли с дочернего обьекта GrounCheck не подцепился.");
-            }
-            //Сбрасываем флаг прыжка.
-            m_JumpVvod = false; 
-
-            if(m_ViewController != null)
-            {
-                m_ViewController.CheckRotation(m_SpeedLRVvod);
             }
         }
     }
