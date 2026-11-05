@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace AbstractCode
 {
@@ -11,7 +12,10 @@ namespace AbstractCode
         [Header("GroundCheckAbstract.")]
         protected bool m_IsGrounded;
         public bool m_IsGroundedPublic => m_IsGrounded;
-        //protected Collider m_GroundCheckCollider;
+
+        protected bool m_IsGroundedPreviousValue = false;
+
+        public UnityEvent m_JumpFinish = new UnityEvent();
 
         protected void OnTriggerEnter(Collider collision)
         {
@@ -26,7 +30,6 @@ namespace AbstractCode
             {
                 m_IsGrounded = true;
             }
-                
         }
         protected void OnTriggerStay(Collider collision)
         {
@@ -55,7 +58,17 @@ namespace AbstractCode
             {
                 m_IsGrounded = false;
             }
-           
+        }
+        private void Update()
+        {
+            // Проверяем, сейчас true и раньше было false
+            if (m_IsGrounded == true && !m_IsGroundedPreviousValue)
+            {
+                m_JumpFinish.Invoke();
+            }
+
+            // Обновляем предыдущее значение
+            m_IsGroundedPreviousValue = m_IsGrounded;
         }
     }
 }

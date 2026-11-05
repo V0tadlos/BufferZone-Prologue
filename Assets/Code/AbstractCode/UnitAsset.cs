@@ -11,30 +11,30 @@ namespace AbstractCode
     {
         [Header("UnitAsset.")]
 
-        [Header("Объект игнорирует повреждения.")]
+        [Header("Объект игнорирует повреждения. bool")]
         public bool indestructible;
 
-        [Header("Хитпоинты.")]
+        [Header("Хитпоинты. int")]
         public int hitPoints = 1;
 
-        [Header("Броня.")]
+        [Header("Броня. int")]
         public int armor = 0;
 
-        [Header("Очки за убийство.")]
+        [Header("Очки за убийство. int")]
         public int score = 1;
 
-        [Header("Урон.")]
+        [Header("Урон. int")]
         public int damage = 1;
 
 
 
 
-        [Header("Скорость хождения.")]
+        [Header("Скорость хождения. float")]
         public float moveWalkingSpeed = 1;
 
-        [Header("Скорость бега.")]
+        [Header("Скорость бега. float")]
         public float moveRunningSpeed = 1;
-        [Header("Высота прыжка.")]
+        [Header("Высота прыжка. float")]
         public float jumpHeight = 1;
     }
 }

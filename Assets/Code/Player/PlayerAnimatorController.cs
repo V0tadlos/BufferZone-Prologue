@@ -11,8 +11,24 @@ namespace BufferZonePrologue
     /// </summary>
     public class PlayerAnimatorController : MonoBehaviour
     {
+        private static class AnimStringsHash
+        {
+            public static readonly int hash_IsWalkForward = Animator.StringToHash("IsWalkForward");
+            public static readonly int hash_IsWalkUpRight = Animator.StringToHash("IsWalkUpRight");
+            public static readonly int hash_IsWalkDownRight = Animator.StringToHash("IsWalkDownRight");
+            public static readonly int hash_IsWalkUpLeft = Animator.StringToHash("IsWalkUpLeft");
+            public static readonly int hash_IsWalkDownLeft = Animator.StringToHash("IsWalkDownLeft");
+        }
         [Header("PlayerAnimatorController.")]
 
+        private readonly int[] m_Hashes = new int[]
+        {
+            AnimStringsHash.hash_IsWalkForward,
+            AnimStringsHash.hash_IsWalkUpRight,
+            AnimStringsHash.hash_IsWalkDownRight,
+            AnimStringsHash.hash_IsWalkUpLeft,
+            AnimStringsHash.hash_IsWalkDownLeft
+        };
         //Аниматор персонажа.
         private Animator m_Animator;
 
@@ -22,24 +38,28 @@ namespace BufferZonePrologue
         //Флаг движения.
         private bool IsMoving;
 
+        //Контроллер взгляда
         private ViewController m_ViewController;
+
+        //Проверка земли
+        private GroundCheck m_GroundChecking;
 
         private void Awake()
         {
             m_Animator = GetComponent<Animator>();
             m_PlayerInputAction = GetComponent<PlayerInputAction>();
             m_ViewController = GetComponent<ViewController>();
+            m_GroundChecking = GetComponentInChildren<GroundCheck>();
 
-            //m_PlayerInputAction.m_JumpVvod.AddListener(PlayerJumpAnimation);
+            m_PlayerInputAction.m_JumpStart.AddListener(PlayerJumpAnimationStart);
+            m_GroundChecking.m_JumpFinish.AddListener(PlayerJumpAnimationFinish);
         }
 
         private void Update()
         {
             float m_SpeedLRVvod = m_PlayerInputAction.SpeedLRVvod;
             float m_SpeedUDVvod = m_PlayerInputAction.SpeedUDVvod;
-            bool m_GroundChecking = m_PlayerInputAction.GroundChecking.m_IsGroundedPublic;
-            print("m_GroundChecking = " + m_GroundChecking);
-            print("m_PlayerInputAction.GroundChecking = " + m_PlayerInputAction.GroundChecking.m_IsGroundedPublic);
+            //bool m_GroundChecking = m_PlayerInputAction.GroundChecking.m_IsGroundedPublic;
 
             // Берем актуальный enum направления из нашего скрипта
             m_Direction currentDir = m_ViewController.CurrentDirection;
@@ -52,48 +72,45 @@ namespace BufferZonePrologue
             m_Animator.SetBool("IsWalkDownRight", IsMoving);
             m_Animator.SetBool("IsWalkDownLeft", IsMoving);*/
             PlayerWalkingAnimation(m_SpeedLRVvod, m_SpeedUDVvod, currentDir);
-            //if(m_GroundChecking == true && m_Animator.GetBool("IsJump") == true)
-            //{
-                //print(m_Animator.GetBool("IsJump"));
-                //m_Animator.SetBool("IsJump", false);
-            //}
         }
 
         private void OnDestroy()
         {
-            //m_PlayerInputAction.m_JumpVvod.RemoveListener(PlayerJumpAnimation);
+            m_PlayerInputAction.m_JumpStart.RemoveListener(PlayerJumpAnimationStart);
+            m_GroundChecking.m_JumpFinish.RemoveListener(PlayerJumpAnimationFinish);
         }
         private void PlayerWalkingAnimation(float SpeedLRVvod,float SpeedUDVvod, m_Direction currentDir)
         {
             // Новый свич, гугл подсказал.
-            string targetAnimation = (SpeedLRVvod, SpeedUDVvod, currentDir) switch
+            int activeHash = (SpeedLRVvod, SpeedUDVvod, currentDir) switch
             {
 
                 // Движение строго по горизонтали (или по диагонали в сторону взгляда)
-                (not 0, _, _) => "IsWalkForward",
+                (not 0, _, _) => AnimStringsHash.hash_IsWalkForward,
 
                 // Движение строго вверх/вниз при взгляде вправо
-                (0, > 0, m_Direction.Right) => "IsWalkUpRight",
-                (0, < 0, m_Direction.Right) => "IsWalkDownRight",
+                (0, > 0, m_Direction.Right) => AnimStringsHash.hash_IsWalkUpRight,
+                (0, < 0, m_Direction.Right) => AnimStringsHash.hash_IsWalkDownRight,
 
                 // Движение строго вверх/вниз при взгляде влево
-                (0, > 0, m_Direction.Left) => "IsWalkUpLeft",
-                (0, < 0, m_Direction.Left) => "IsWalkDownLeft",
+                (0, > 0, m_Direction.Left) => AnimStringsHash.hash_IsWalkUpLeft,
+                (0, < 0, m_Direction.Left) => AnimStringsHash.hash_IsWalkDownLeft,
 
                 // Если персонаж стоит на месте
-                _ => null
+                _                          => 0
             };
 
 
             // Обновляем флаг движения
-            IsMoving = targetAnimation != null;
+            //IsMoving = targetAnimation != null;
 
-            // Обновляем все параметры аниматора одновременно за один кадр
-            m_Animator.SetBool("IsWalkForward", targetAnimation == "IsWalkForward");
-            m_Animator.SetBool("IsWalkUpRight", targetAnimation == "IsWalkUpRight");
-            m_Animator.SetBool("IsWalkUpLeft", targetAnimation == "IsWalkUpLeft");
-            m_Animator.SetBool("IsWalkDownRight", targetAnimation == "IsWalkDownRight");
-            m_Animator.SetBool("IsWalkDownLeft", targetAnimation == "IsWalkDownLeft");
+            // Обновляем все параметры аниматора
+            for (int i = 0; i < m_Hashes.Length; i++)
+            {
+                int hash = m_Hashes[i];
+                // Включаем только ту анимацию, которая совпала, остальные выключаем
+                m_Animator.SetBool(hash, hash == activeHash);
+            }
 
             //Старый свич, который я сам написал
             /*switch (m_SpeedLRVvod, m_SpeedUDVvod, currentDir)
@@ -142,16 +159,13 @@ namespace BufferZonePrologue
             }*/
         }
 
-        private void PlayerJumpAnimation()
+        private void PlayerJumpAnimationStart()
         {
-            if (m_PlayerInputAction.GroundChecking.m_IsGroundedPublic == true)
-            {
-                m_Animator.SetBool("IsJump", true);
-            }
-            else 
-            {
-                m_Animator.SetBool("IsJump", false);
-            }
+            m_Animator.SetBool("IsJump", true);
+        }
+        private void PlayerJumpAnimationFinish()
+        {
+            m_Animator.SetBool("IsJump", false);
         }
     }
 }

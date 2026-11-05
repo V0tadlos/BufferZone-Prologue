@@ -21,7 +21,7 @@ namespace AbstractCode
             Left
         }
         //корректное
-        protected m_Direction m_CurrentDirection = m_Direction.None;
+        protected m_Direction m_CurrentDirection = m_Direction.Right;
         public m_Direction CurrentDirection => m_CurrentDirection;
 
         private void Awake()
