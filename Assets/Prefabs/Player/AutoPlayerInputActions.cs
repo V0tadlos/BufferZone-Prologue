@@ -120,6 +120,15 @@ namespace BufferZonePrologue
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MoveRun"",
+                    ""type"": ""Button"",
+                    ""id"": ""a615cfbd-3304-48fe-a694-eb671454cf40"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -199,6 +208,17 @@ namespace BufferZonePrologue
                     ""action"": ""MoveJump"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""138feaf4-9123-46d2-a9a4-8374caf3e4c9"",
+                    ""path"": ""<Keyboard>/shift"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveRun"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -210,6 +230,7 @@ namespace BufferZonePrologue
             m_Keyboard_MoveUpDown = m_Keyboard.FindAction("MoveUpDown", throwIfNotFound: true);
             m_Keyboard_MoveLeftRight = m_Keyboard.FindAction("MoveLeftRight", throwIfNotFound: true);
             m_Keyboard_MoveJump = m_Keyboard.FindAction("MoveJump", throwIfNotFound: true);
+            m_Keyboard_MoveRun = m_Keyboard.FindAction("MoveRun", throwIfNotFound: true);
         }
 
         ~@AutoPlayerInputActions()
@@ -293,6 +314,7 @@ namespace BufferZonePrologue
         private readonly InputAction m_Keyboard_MoveUpDown;
         private readonly InputAction m_Keyboard_MoveLeftRight;
         private readonly InputAction m_Keyboard_MoveJump;
+        private readonly InputAction m_Keyboard_MoveRun;
         /// <summary>
         /// Provides access to input actions defined in input action map "Keyboard".
         /// </summary>
@@ -316,6 +338,10 @@ namespace BufferZonePrologue
             /// Provides access to the underlying input action "Keyboard/MoveJump".
             /// </summary>
             public InputAction @MoveJump => m_Wrapper.m_Keyboard_MoveJump;
+            /// <summary>
+            /// Provides access to the underlying input action "Keyboard/MoveRun".
+            /// </summary>
+            public InputAction @MoveRun => m_Wrapper.m_Keyboard_MoveRun;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -351,6 +377,9 @@ namespace BufferZonePrologue
                 @MoveJump.started += instance.OnMoveJump;
                 @MoveJump.performed += instance.OnMoveJump;
                 @MoveJump.canceled += instance.OnMoveJump;
+                @MoveRun.started += instance.OnMoveRun;
+                @MoveRun.performed += instance.OnMoveRun;
+                @MoveRun.canceled += instance.OnMoveRun;
             }
 
             /// <summary>
@@ -371,6 +400,9 @@ namespace BufferZonePrologue
                 @MoveJump.started -= instance.OnMoveJump;
                 @MoveJump.performed -= instance.OnMoveJump;
                 @MoveJump.canceled -= instance.OnMoveJump;
+                @MoveRun.started -= instance.OnMoveRun;
+                @MoveRun.performed -= instance.OnMoveRun;
+                @MoveRun.canceled -= instance.OnMoveRun;
             }
 
             /// <summary>
@@ -432,6 +464,13 @@ namespace BufferZonePrologue
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnMoveJump(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "MoveRun" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnMoveRun(InputAction.CallbackContext context);
         }
     }
 }

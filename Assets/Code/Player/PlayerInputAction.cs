@@ -25,7 +25,6 @@ namespace BufferZonePrologue
         //Скорость ходьбы персонажа.
         private float m_PlayerWalkingSpeed;
 
-        //TODO: Нереализован бег персонажа, скорость которого берем из UnitAsset
         //Скорость бега персонажа.
         private float m_PlayerRunningSpeed;
 
@@ -37,8 +36,7 @@ namespace BufferZonePrologue
 
         //Проверка земли.
         private GroundCheck m_GroundChecking;
-
-        bool isСorrectGrounded;
+        bool isCorrectGrounded;
 
         //Переменные для ввода.
         private float m_SpeedLRVvod;
@@ -48,24 +46,26 @@ namespace BufferZonePrologue
 
         public UnityEvent m_JumpStart = new UnityEvent();
 
+        private float m_RunVvod;
+        public float RunVvod => m_RunVvod;
+
         //Контроллер, который следит за направлением персонажа.
         private ViewController m_ViewController;
         private void Awake()
         {
+            m_AutoPlayerInputActions = new AutoPlayerInputActions();
+
             m_Rigidbody = GetComponent<Rigidbody>();
+            m_ViewController = GetComponent<ViewController>();
 
             m_GroundChecking = GetComponentInChildren<GroundCheck>();
+
 
             m_PlayerWalkingSpeed = m_UnitAsset.moveWalkingSpeed;
 
             m_PlayerRunningSpeed = m_UnitAsset.moveRunningSpeed;
 
             m_JumpHeight = m_UnitAsset.jumpHeight;
-
-            m_AutoPlayerInputActions = new AutoPlayerInputActions();
-
-            m_ViewController = GetComponent<ViewController>();
-
 
             m_JumpStart.AddListener(JumpControlStart);
             m_GroundChecking.m_JumpFinish.AddListener(JumpControlFinish);
@@ -74,7 +74,7 @@ namespace BufferZonePrologue
         private void Update()
         {
             //прыжок
-            isСorrectGrounded = m_GroundChecking.m_IsGroundedPublic;
+            isCorrectGrounded = m_GroundChecking.m_IsGroundedPublic;
             /*Для Новой системы ввода (New Input System) правильный подход для одиночных действий
              * (прыжок, выстрел, удар) — использовать свойство .triggered вместо ReadValue<float>().*/
             if (m_AutoPlayerInputActions.Keyboard.MoveJump.triggered)
@@ -87,6 +87,9 @@ namespace BufferZonePrologue
 
             //вверхВниз
             m_SpeedUDVvod = m_AutoPlayerInputActions.Keyboard.MoveUpDown.ReadValue<float>();
+
+            m_RunVvod = m_AutoPlayerInputActions.Keyboard.MoveRun.ReadValue<float>();
+            print(m_RunVvod);
         }
 
         private void FixedUpdate()
@@ -138,10 +141,18 @@ namespace BufferZonePrologue
             {
                 moveDirection.Normalize();
             }
-
+            Vector3 translation;
             //Применяем движение.
-            Vector3 translation = moveDirection * m_PlayerWalkingSpeed * Time.fixedDeltaTime;
-            gameObject.transform.Translate(translation);
+            if (m_RunVvod > 0)
+            {
+                translation = moveDirection * m_PlayerRunningSpeed * Time.fixedDeltaTime;
+                gameObject.transform.Translate(translation);
+            }else
+            {
+                translation = moveDirection * m_PlayerWalkingSpeed * Time.fixedDeltaTime;
+                gameObject.transform.Translate(translation);
+            }
+            
 
             if(m_ViewController != null)
             {
@@ -151,7 +162,7 @@ namespace BufferZonePrologue
         private void JumpControlStart()
         {
             //прыжок
-            if(isСorrectGrounded == true)
+            if(isCorrectGrounded == true)
             {
                 // Сбрасываем текущую вертикальную скорость падения/движения по Y перед толчком,
                 // чтобы прыжок всегда был стабильным и одинаковым по высоте

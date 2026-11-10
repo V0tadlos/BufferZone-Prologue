@@ -13,11 +13,18 @@ namespace BufferZonePrologue
     {
         private static class AnimStringsHash
         {
+            //Ходим
             public static readonly int hash_IsWalkForward = Animator.StringToHash("IsWalkForward");
             public static readonly int hash_IsWalkUpRight = Animator.StringToHash("IsWalkUpRight");
             public static readonly int hash_IsWalkDownRight = Animator.StringToHash("IsWalkDownRight");
             public static readonly int hash_IsWalkUpLeft = Animator.StringToHash("IsWalkUpLeft");
             public static readonly int hash_IsWalkDownLeft = Animator.StringToHash("IsWalkDownLeft");
+
+            //Прыгаем
+            public static readonly int hash_IsJump = Animator.StringToHash("IsJump");
+
+            //Бежим
+            public static readonly int hash_IsRun = Animator.StringToHash("IsRun");
         }
         [Header("PlayerAnimatorController.")]
 
@@ -27,7 +34,8 @@ namespace BufferZonePrologue
             AnimStringsHash.hash_IsWalkUpRight,
             AnimStringsHash.hash_IsWalkDownRight,
             AnimStringsHash.hash_IsWalkUpLeft,
-            AnimStringsHash.hash_IsWalkDownLeft
+            AnimStringsHash.hash_IsWalkDownLeft,
+            AnimStringsHash.hash_IsRun
         };
         //Аниматор персонажа.
         private Animator m_Animator;
@@ -59,7 +67,7 @@ namespace BufferZonePrologue
         {
             float m_SpeedLRVvod = m_PlayerInputAction.SpeedLRVvod;
             float m_SpeedUDVvod = m_PlayerInputAction.SpeedUDVvod;
-            //bool m_GroundChecking = m_PlayerInputAction.GroundChecking.m_IsGroundedPublic;
+            float m_RunVvod = m_PlayerInputAction.RunVvod;
 
             // Берем актуальный enum направления из нашего скрипта
             m_Direction currentDir = m_ViewController.CurrentDirection;
@@ -71,7 +79,7 @@ namespace BufferZonePrologue
             m_Animator.SetBool("IsWalkUpLeft", IsMoving);
             m_Animator.SetBool("IsWalkDownRight", IsMoving);
             m_Animator.SetBool("IsWalkDownLeft", IsMoving);*/
-            PlayerWalkingAnimation(m_SpeedLRVvod, m_SpeedUDVvod, currentDir);
+            PlayerWalkingAnimation(m_SpeedLRVvod, m_SpeedUDVvod, currentDir, m_RunVvod);
         }
 
         private void OnDestroy()
@@ -79,28 +87,35 @@ namespace BufferZonePrologue
             m_PlayerInputAction.m_JumpStart.RemoveListener(PlayerJumpAnimationStart);
             m_GroundChecking.m_JumpFinish.RemoveListener(PlayerJumpAnimationFinish);
         }
-        private void PlayerWalkingAnimation(float SpeedLRVvod,float SpeedUDVvod, m_Direction currentDir)
+        private void PlayerWalkingAnimation(float SpeedLRVvod,float SpeedUDVvod, m_Direction currentDir, float RunVvod)
         {
             // Новый свич, гугл подсказал.
-            int activeHash = (SpeedLRVvod, SpeedUDVvod, currentDir) switch
+            int activeHash = (SpeedLRVvod, SpeedUDVvod, currentDir, RunVvod) switch
             {
 
                 // Движение строго по горизонтали (или по диагонали в сторону взгляда)
-                (not 0, _, _) => AnimStringsHash.hash_IsWalkForward,
+                (not 0, _, _,0) => AnimStringsHash.hash_IsWalkForward,
+                (not 0, _, _, > 0) => AnimStringsHash.hash_IsRun,
 
                 // Движение строго вверх/вниз при взгляде вправо
-                (0, > 0, m_Direction.Right) => AnimStringsHash.hash_IsWalkUpRight,
-                (0, < 0, m_Direction.Right) => AnimStringsHash.hash_IsWalkDownRight,
+                (0, > 0, m_Direction.Right,0) => AnimStringsHash.hash_IsWalkUpRight,
+                (0, < 0, m_Direction.Right,0) => AnimStringsHash.hash_IsWalkDownRight,
+
+                (0, > 0, m_Direction.Right, > 0) => AnimStringsHash.hash_IsRun,
+                (0, < 0, m_Direction.Right, > 0) => AnimStringsHash.hash_IsRun,
 
                 // Движение строго вверх/вниз при взгляде влево
-                (0, > 0, m_Direction.Left) => AnimStringsHash.hash_IsWalkUpLeft,
-                (0, < 0, m_Direction.Left) => AnimStringsHash.hash_IsWalkDownLeft,
+                (0, > 0, m_Direction.Left,0) => AnimStringsHash.hash_IsWalkUpLeft,
+                (0, < 0, m_Direction.Left,0) => AnimStringsHash.hash_IsWalkDownLeft,
+
+                (0, > 0, m_Direction.Left, > 0) => AnimStringsHash.hash_IsRun,
+                (0, < 0, m_Direction.Left, > 0) => AnimStringsHash.hash_IsRun,
 
                 // Если персонаж стоит на месте
                 _                          => 0
             };
 
-
+            Debug.Log($"activeHash = {activeHash}, ожидается run = {AnimStringsHash.hash_IsRun}");
             // Обновляем флаг движения
             //IsMoving = targetAnimation != null;
 
@@ -161,11 +176,11 @@ namespace BufferZonePrologue
 
         private void PlayerJumpAnimationStart()
         {
-            m_Animator.SetBool("IsJump", true);
+            m_Animator.SetBool(AnimStringsHash.hash_IsJump, true);
         }
         private void PlayerJumpAnimationFinish()
         {
-            m_Animator.SetBool("IsJump", false);
+            m_Animator.SetBool(AnimStringsHash.hash_IsJump, false);
         }
     }
 }

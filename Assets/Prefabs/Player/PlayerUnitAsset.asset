@@ -18,5 +18,5 @@ MonoBehaviour:
   score: 1
   damage: 1
   moveWalkingSpeed: 5
-  moveRunningSpeed: 10
+  moveRunningSpeed: 15
   jumpHeight: 5
