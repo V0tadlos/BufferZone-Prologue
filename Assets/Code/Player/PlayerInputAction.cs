@@ -95,7 +95,6 @@ namespace BufferZonePrologue
         private void FixedUpdate()
         {
             PlayerControl();
-            
         }
 
         private void OnDestroy()
@@ -153,7 +152,6 @@ namespace BufferZonePrologue
                 gameObject.transform.Translate(translation);
             }
             
-
             if(m_ViewController != null)
             {
                 m_ViewController.CheckRotation(m_SpeedLRVvod);
