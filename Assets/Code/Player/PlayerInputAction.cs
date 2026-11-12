@@ -36,7 +36,7 @@ namespace BufferZonePrologue
 
         //Проверка земли.
         private GroundCheck m_GroundChecking;
-        bool isCorrectGrounded;
+        private bool isCorrectGrounded;
 
         //Переменные для ввода.
         private float m_SpeedLRVvod;
@@ -44,10 +44,14 @@ namespace BufferZonePrologue
         private float m_SpeedUDVvod;
         public float SpeedUDVvod => m_SpeedUDVvod;
 
-        public UnityEvent m_JumpStart = new UnityEvent();
+        public UnityEvent m_JumpStartEvent = new UnityEvent();
 
         private float m_RunVvod;
         public float RunVvod => m_RunVvod;
+
+        //Ввод боевка.
+        private float m_FightHandLeftVvod;
+        public float FightHandLeftVvod => m_FightHandLeftVvod;
 
         //Контроллер, который следит за направлением персонажа.
         private ViewController m_ViewController;
@@ -67,7 +71,7 @@ namespace BufferZonePrologue
 
             m_JumpHeight = m_UnitAsset.jumpHeight;
 
-            m_JumpStart.AddListener(JumpControlStart);
+            m_JumpStartEvent.AddListener(JumpControlStart);
             m_GroundChecking.m_JumpFinish.AddListener(JumpControlFinish);
         }
 
@@ -79,7 +83,7 @@ namespace BufferZonePrologue
              * (прыжок, выстрел, удар) — использовать свойство .triggered вместо ReadValue<float>().*/
             if (m_AutoPlayerInputActions.Keyboard.MoveJump.triggered)
             {
-                m_JumpStart.Invoke();
+                m_JumpStartEvent.Invoke();
             }
 
             //левоПраво
@@ -89,7 +93,10 @@ namespace BufferZonePrologue
             m_SpeedUDVvod = m_AutoPlayerInputActions.Keyboard.MoveUpDown.ReadValue<float>();
 
             m_RunVvod = m_AutoPlayerInputActions.Keyboard.MoveRun.ReadValue<float>();
-            print(m_RunVvod);
+
+            //Боевка.
+            m_FightHandLeftVvod = m_AutoPlayerInputActions.Keyboard.FightHandLeft.ReadValue<float>();
+            print(m_FightHandLeftVvod);
         }
 
         private void FixedUpdate()
@@ -99,7 +106,7 @@ namespace BufferZonePrologue
 
         private void OnDestroy()
         {
-            m_JumpStart.RemoveListener(JumpControlStart);
+            m_JumpStartEvent.RemoveListener(JumpControlStart);
             m_GroundChecking.m_JumpFinish.RemoveListener(JumpControlFinish);
         }
 
@@ -175,8 +182,11 @@ namespace BufferZonePrologue
                 {
                     m_Rigidbody.AddForce(Vector3.left * (m_JumpHeight/1.5f) * m_Rigidbody.mass, ForceMode.Impulse);
                 }
-                m_PlayerWalkingSpeed = 1;
-                m_PlayerRunningSpeed = 1;
+                if(m_RunVvod == 0)
+                {
+                    m_PlayerWalkingSpeed = 1;
+                    m_PlayerRunningSpeed = 1;
+                }
             }
         }
         private void JumpControlFinish() 

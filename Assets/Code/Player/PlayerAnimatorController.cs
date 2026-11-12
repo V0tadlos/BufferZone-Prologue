@@ -1,6 +1,7 @@
 using AbstractCode;
 using UnityEngine;
 using UnityEngine.Events;
+using System.Collections;
 using static AbstractCode.ViewControllerAbstract;
 
 
@@ -13,18 +14,21 @@ namespace BufferZonePrologue
     {
         private static class AnimStringsHash
         {
-            //Ходим
+            //Ходим.
             public static readonly int hash_IsWalkForward = Animator.StringToHash("IsWalkForward");
             public static readonly int hash_IsWalkUpRight = Animator.StringToHash("IsWalkUpRight");
             public static readonly int hash_IsWalkDownRight = Animator.StringToHash("IsWalkDownRight");
             public static readonly int hash_IsWalkUpLeft = Animator.StringToHash("IsWalkUpLeft");
             public static readonly int hash_IsWalkDownLeft = Animator.StringToHash("IsWalkDownLeft");
 
-            //Прыгаем
+            //Прыгаем.
             public static readonly int hash_IsJump = Animator.StringToHash("IsJump");
 
-            //Бежим
+            //Бежим.
             public static readonly int hash_IsRun = Animator.StringToHash("IsRun");
+
+            //Боевка.
+            public static readonly int hash_FightHandLeft = Animator.StringToHash("FightHandLeft");
         }
         [Header("PlayerAnimatorController.")]
 
@@ -35,7 +39,8 @@ namespace BufferZonePrologue
             AnimStringsHash.hash_IsWalkDownRight,
             AnimStringsHash.hash_IsWalkUpLeft,
             AnimStringsHash.hash_IsWalkDownLeft,
-            AnimStringsHash.hash_IsRun
+            AnimStringsHash.hash_IsRun,
+            AnimStringsHash.hash_FightHandLeft
         };
         //Аниматор персонажа.
         private Animator m_Animator;
@@ -59,7 +64,7 @@ namespace BufferZonePrologue
             m_ViewController = GetComponent<ViewController>();
             m_GroundChecking = GetComponentInChildren<GroundCheck>();
 
-            m_PlayerInputAction.m_JumpStart.AddListener(PlayerJumpAnimationStart);
+            m_PlayerInputAction.m_JumpStartEvent.AddListener(PlayerJumpAnimationStart);
             m_GroundChecking.m_JumpFinish.AddListener(PlayerJumpAnimationFinish);
         }
 
@@ -68,6 +73,7 @@ namespace BufferZonePrologue
             float m_SpeedLRVvod = m_PlayerInputAction.SpeedLRVvod;
             float m_SpeedUDVvod = m_PlayerInputAction.SpeedUDVvod;
             float m_RunVvod = m_PlayerInputAction.RunVvod;
+            float m_FightHandLeftVvod = m_PlayerInputAction.FightHandLeftVvod;
 
             // Берем актуальный enum направления из нашего скрипта
             m_Direction currentDir = m_ViewController.CurrentDirection;
@@ -79,15 +85,15 @@ namespace BufferZonePrologue
             m_Animator.SetBool("IsWalkUpLeft", IsMoving);
             m_Animator.SetBool("IsWalkDownRight", IsMoving);
             m_Animator.SetBool("IsWalkDownLeft", IsMoving);*/
-            PlayerWalkingAnimation(m_SpeedLRVvod, m_SpeedUDVvod, currentDir, m_RunVvod);
+            PlayerAnimation(m_SpeedLRVvod, m_SpeedUDVvod, currentDir, m_RunVvod, m_FightHandLeftVvod);
         }
 
         private void OnDestroy()
         {
-            m_PlayerInputAction.m_JumpStart.RemoveListener(PlayerJumpAnimationStart);
+            m_PlayerInputAction.m_JumpStartEvent.RemoveListener(PlayerJumpAnimationStart);
             m_GroundChecking.m_JumpFinish.RemoveListener(PlayerJumpAnimationFinish);
         }
-        private void PlayerWalkingAnimation(float SpeedLRVvod,float SpeedUDVvod, m_Direction currentDir, float RunVvod)
+        private void PlayerAnimation(float SpeedLRVvod, float SpeedUDVvod, m_Direction currentDir, float RunVvod, float FightHandLeftVvod)
         {
             // Новый свич, гугл подсказал.
             int activeHash = (SpeedLRVvod, SpeedUDVvod, currentDir) switch
@@ -112,17 +118,16 @@ namespace BufferZonePrologue
             bool isRunning = RunVvod > 0 && activeHash != 0;
             m_Animator.SetBool(AnimStringsHash.hash_IsRun, isRunning);
 
+
+            //Боевка
+            bool isFightHandLeft = FightHandLeftVvod > 0 && activeHash != 0;
+            m_Animator.SetBool(AnimStringsHash.hash_FightHandLeft, isFightHandLeft);
+
             // Обновляем флаг движения
             //IsMoving = targetAnimation != null;
 
             // Обновляем все параметры аниматора
-            for (int i = 0; i < m_Hashes.Length; i++)
-            {
-                int hash = m_Hashes[i];
-                if (hash == AnimStringsHash.hash_IsRun) continue;
-                // Если мы просто ИДЕМ или СТОИМ: включаем только одну нужную анимацию, остальные гасим
-                m_Animator.SetBool(hash, hash == activeHash);
-            }
+            ResetAllAnimation(activeHash);
 
             //Старый свич, который я сам написал
             /*switch (m_SpeedLRVvod, m_SpeedUDVvod, currentDir)
@@ -178,6 +183,18 @@ namespace BufferZonePrologue
         private void PlayerJumpAnimationFinish()
         {
             m_Animator.SetBool(AnimStringsHash.hash_IsJump, false);
+        }
+
+        // Обновляем все параметры аниматора
+        private void ResetAllAnimation(int activeHash)
+        {
+            for (int i = 0; i < m_Hashes.Length; i++)
+            {
+                int hash = m_Hashes[i];
+                if (hash == AnimStringsHash.hash_IsRun) continue;
+                // Если мы просто ИДЕМ или СТОИМ: включаем только одну нужную анимацию, остальные гасим
+                m_Animator.SetBool(hash, hash == activeHash);
+            }
         }
     }
 }
