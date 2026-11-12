@@ -50,8 +50,7 @@ namespace BufferZonePrologue
         public float RunVvod => m_RunVvod;
 
         //Ввод боевка.
-        private float m_FightHandLeftVvod;
-        public float FightHandLeftVvod => m_FightHandLeftVvod;
+        public UnityEvent m_FightHandLeftVvod = new UnityEvent();
 
         //Контроллер, который следит за направлением персонажа.
         private ViewController m_ViewController;
@@ -95,8 +94,10 @@ namespace BufferZonePrologue
             m_RunVvod = m_AutoPlayerInputActions.Keyboard.MoveRun.ReadValue<float>();
 
             //Боевка.
-            m_FightHandLeftVvod = m_AutoPlayerInputActions.Keyboard.FightHandLeft.ReadValue<float>();
-            print(m_FightHandLeftVvod);
+            if(m_AutoPlayerInputActions.Keyboard.FightHandLeft.triggered == true)
+            {
+                m_FightHandLeftVvod.Invoke();
+            }
         }
 
         private void FixedUpdate()
