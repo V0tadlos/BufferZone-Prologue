@@ -51,6 +51,7 @@ namespace BufferZonePrologue
 
         //Ввод боевка.
         public UnityEvent m_FightHandLeftVvod = new UnityEvent();
+        public UnityEvent m_FightHandRightVvod = new UnityEvent();
 
         //Контроллер, который следит за направлением персонажа.
         private ViewController m_ViewController;
@@ -97,6 +98,10 @@ namespace BufferZonePrologue
             if(m_AutoPlayerInputActions.Keyboard.FightHandLeft.triggered == true)
             {
                 m_FightHandLeftVvod.Invoke();
+            }
+            if(m_AutoPlayerInputActions.Keyboard.FightHandRight.triggered == true)
+            {
+                m_FightHandRightVvod.Invoke();
             }
         }
 

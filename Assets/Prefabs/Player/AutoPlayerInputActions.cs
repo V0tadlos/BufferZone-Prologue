@@ -138,6 +138,15 @@ namespace BufferZonePrologue
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""FightHandRight"",
+                    ""type"": ""Button"",
+                    ""id"": ""a19a9d55-3a02-4b2c-8ae4-93326d90321b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -239,6 +248,17 @@ namespace BufferZonePrologue
                     ""action"": ""FightHandLeft"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ffcf0287-bac7-4cee-b2d8-8bc8bbe92541"",
+                    ""path"": ""<Keyboard>/o"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""FightHandRight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -252,6 +272,7 @@ namespace BufferZonePrologue
             m_Keyboard_MoveJump = m_Keyboard.FindAction("MoveJump", throwIfNotFound: true);
             m_Keyboard_MoveRun = m_Keyboard.FindAction("MoveRun", throwIfNotFound: true);
             m_Keyboard_FightHandLeft = m_Keyboard.FindAction("FightHandLeft", throwIfNotFound: true);
+            m_Keyboard_FightHandRight = m_Keyboard.FindAction("FightHandRight", throwIfNotFound: true);
         }
 
         ~@AutoPlayerInputActions()
@@ -337,6 +358,7 @@ namespace BufferZonePrologue
         private readonly InputAction m_Keyboard_MoveJump;
         private readonly InputAction m_Keyboard_MoveRun;
         private readonly InputAction m_Keyboard_FightHandLeft;
+        private readonly InputAction m_Keyboard_FightHandRight;
         /// <summary>
         /// Provides access to input actions defined in input action map "Keyboard".
         /// </summary>
@@ -368,6 +390,10 @@ namespace BufferZonePrologue
             /// Provides access to the underlying input action "Keyboard/FightHandLeft".
             /// </summary>
             public InputAction @FightHandLeft => m_Wrapper.m_Keyboard_FightHandLeft;
+            /// <summary>
+            /// Provides access to the underlying input action "Keyboard/FightHandRight".
+            /// </summary>
+            public InputAction @FightHandRight => m_Wrapper.m_Keyboard_FightHandRight;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -409,6 +435,9 @@ namespace BufferZonePrologue
                 @FightHandLeft.started += instance.OnFightHandLeft;
                 @FightHandLeft.performed += instance.OnFightHandLeft;
                 @FightHandLeft.canceled += instance.OnFightHandLeft;
+                @FightHandRight.started += instance.OnFightHandRight;
+                @FightHandRight.performed += instance.OnFightHandRight;
+                @FightHandRight.canceled += instance.OnFightHandRight;
             }
 
             /// <summary>
@@ -435,6 +464,9 @@ namespace BufferZonePrologue
                 @FightHandLeft.started -= instance.OnFightHandLeft;
                 @FightHandLeft.performed -= instance.OnFightHandLeft;
                 @FightHandLeft.canceled -= instance.OnFightHandLeft;
+                @FightHandRight.started -= instance.OnFightHandRight;
+                @FightHandRight.performed -= instance.OnFightHandRight;
+                @FightHandRight.canceled -= instance.OnFightHandRight;
             }
 
             /// <summary>
@@ -510,6 +542,13 @@ namespace BufferZonePrologue
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnFightHandLeft(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "FightHandRight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnFightHandRight(InputAction.CallbackContext context);
         }
     }
 }

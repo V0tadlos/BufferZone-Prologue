@@ -29,6 +29,7 @@ namespace BufferZonePrologue
 
             //Боевка.
             public static readonly int hash_FightHandLeft = Animator.StringToHash("FightHandLeft");
+            public static readonly int hash_FightHandRight = Animator.StringToHash("FightHandRight");
         }
         [Header("PlayerAnimatorController.")]
 
@@ -39,8 +40,6 @@ namespace BufferZonePrologue
             AnimStringsHash.hash_IsWalkDownRight,
             AnimStringsHash.hash_IsWalkUpLeft,
             AnimStringsHash.hash_IsWalkDownLeft,
-            //AnimStringsHash.hash_IsRun,
-            //AnimStringsHash.hash_FightHandLeft
         };
         //Аниматор персонажа.
         private Animator m_Animator;
@@ -66,7 +65,9 @@ namespace BufferZonePrologue
 
             m_PlayerInputAction.m_JumpStartEvent.AddListener(PlayerJumpAnimationStart);
             m_GroundChecking.m_JumpFinish.AddListener(PlayerJumpAnimationFinish);
+
             m_PlayerInputAction.m_FightHandLeftVvod.AddListener(FightHandLeft);
+            m_PlayerInputAction.m_FightHandRightVvod.AddListener(FightHandRight);
         }
 
         private void Update()
@@ -92,7 +93,9 @@ namespace BufferZonePrologue
         {
             m_PlayerInputAction.m_JumpStartEvent.RemoveListener(PlayerJumpAnimationStart);
             m_GroundChecking.m_JumpFinish.RemoveListener(PlayerJumpAnimationFinish);
+
             m_PlayerInputAction.m_FightHandLeftVvod.RemoveListener(FightHandLeft);
+            m_PlayerInputAction.m_FightHandRightVvod.RemoveListener(FightHandRight);
         }
         private void PlayerAnimation(float SpeedLRVvod, float SpeedUDVvod, m_Direction currentDir, float RunVvod)
         {
@@ -198,7 +201,12 @@ namespace BufferZonePrologue
             //Боевка
             
             m_Animator.SetTrigger(AnimStringsHash.hash_FightHandLeft);
+        }
+        private void FightHandRight()
+        {
+            //Боевка
             
+            m_Animator.SetTrigger(AnimStringsHash.hash_FightHandRight);
         }
     }
 }
