@@ -38,6 +38,9 @@ namespace BufferZonePrologue
         private GroundCheck m_GroundChecking;
         private bool isCorrectGrounded;
 
+        //Аниматор персонажа.
+        private Animator m_Animator;
+
         //Переменные для ввода.
         private float m_SpeedLRVvod;
         public float SpeedLRVvod => m_SpeedLRVvod;
@@ -52,6 +55,7 @@ namespace BufferZonePrologue
         //Ввод боевка.
         public UnityEvent m_FightHandLeftVvod = new UnityEvent();
         public UnityEvent m_FightHandRightVvod = new UnityEvent();
+        public UnityEvent m_FightKickVvod = new UnityEvent();
 
         //Контроллер, который следит за направлением персонажа.
         private ViewController m_ViewController;
@@ -64,6 +68,7 @@ namespace BufferZonePrologue
 
             m_GroundChecking = GetComponentInChildren<GroundCheck>();
 
+            m_Animator = GetComponentInChildren<Animator>();
 
             m_PlayerWalkingSpeed = m_UnitAsset.moveWalkingSpeed;
 
@@ -77,6 +82,24 @@ namespace BufferZonePrologue
 
         private void Update()
         {
+            if (m_Animator.GetCurrentAnimatorStateInfo(0).IsName("FightHandLeft") ||
+                m_Animator.GetCurrentAnimatorStateInfo(0).IsName("FightHandRight")||
+                m_Animator.GetCurrentAnimatorStateInfo(0).IsName("FightKick"))
+            {
+                m_SpeedLRVvod = 0f;
+                m_SpeedUDVvod = 0f;
+                m_RunVvod = 0f;
+            } else
+            {
+                //левоПраво
+                m_SpeedLRVvod = m_AutoPlayerInputActions.Keyboard.MoveLeftRight.ReadValue<float>();
+
+                //вверхВниз
+                m_SpeedUDVvod = m_AutoPlayerInputActions.Keyboard.MoveUpDown.ReadValue<float>();
+
+                //Бег
+                m_RunVvod = m_AutoPlayerInputActions.Keyboard.MoveRun.ReadValue<float>();
+            }
             //прыжок
             isCorrectGrounded = m_GroundChecking.m_IsGroundedPublic;
             /*Для Новой системы ввода (New Input System) правильный подход для одиночных действий
@@ -85,14 +108,6 @@ namespace BufferZonePrologue
             {
                 m_JumpStartEvent.Invoke();
             }
-
-            //левоПраво
-            m_SpeedLRVvod = m_AutoPlayerInputActions.Keyboard.MoveLeftRight.ReadValue<float>(); 
-
-            //вверхВниз
-            m_SpeedUDVvod = m_AutoPlayerInputActions.Keyboard.MoveUpDown.ReadValue<float>();
-
-            m_RunVvod = m_AutoPlayerInputActions.Keyboard.MoveRun.ReadValue<float>();
 
             //Боевка.
             if(m_AutoPlayerInputActions.Keyboard.FightHandLeft.triggered == true)
@@ -103,6 +118,11 @@ namespace BufferZonePrologue
             {
                 m_FightHandRightVvod.Invoke();
             }
+            if(m_AutoPlayerInputActions.Keyboard.FightKick.triggered == true)
+            {
+                m_FightKickVvod.Invoke();
+            }
+
         }
 
         private void FixedUpdate()
@@ -123,6 +143,7 @@ namespace BufferZonePrologue
         {
             m_AutoPlayerInputActions.Disable();
         }
+
         /// <summary>
         /// Bлючаем управление
         /// </summary>
@@ -130,7 +151,9 @@ namespace BufferZonePrologue
         {
             m_AutoPlayerInputActions.Enable();
         }
-      
+        /// <summary>
+        /// Отключаем движение при атаке.
+        /// </summary>
         private void PlayerControl()
         {
             Vector3 moveDirection = new Vector3();
