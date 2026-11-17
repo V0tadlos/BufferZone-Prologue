@@ -14,21 +14,28 @@ namespace AbstractCode
 
         [Header("Коллайдер правой руки.")]
 
-        [SerializeField] protected Collider m_ColliderRightHand;
+        [SerializeField] protected GameObject m_RightHand;
+        protected Collider m_ColliderRightHand;
         protected int m_DamageRightHand;
 
         [Header("Коллайдер левой руки.")]
 
-        [SerializeField] protected Collider m_ColliderLeftHand;
+        [SerializeField] protected GameObject m_LeftHand;
+        protected Collider m_ColliderLeftHand;
         protected int m_DamageLeftHand;
 
         [Header("Коллайдер ноги.")]
 
-        [SerializeField] protected Collider m_ColliderLeg;
+        [SerializeField] protected GameObject m_Leg;
+        protected Collider m_ColliderLeg;
         protected int m_DamageLeg;
 
         private void Awake()
         {
+            m_ColliderRightHand = m_RightHand.GetComponent<Collider>();
+            m_ColliderLeftHand = m_LeftHand.GetComponent<Collider>();
+            m_ColliderLeg = m_Leg.GetComponent<Collider>();
+
             GetParametersFromAsset(m_UnitAsset);
             m_ColliderRightHand.enabled = false;
             m_ColliderLeftHand.enabled = false;

@@ -156,6 +156,15 @@ namespace BufferZonePrologue
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Dance"",
+                    ""type"": ""Button"",
+                    ""id"": ""41105e05-c3d6-4dff-8f63-cfc5316d2394"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -279,6 +288,17 @@ namespace BufferZonePrologue
                     ""action"": ""FightKick"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""03a8cbe3-23da-40fb-a84b-9de382ca17b2"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Dance"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -294,6 +314,7 @@ namespace BufferZonePrologue
             m_Keyboard_FightHandLeft = m_Keyboard.FindAction("FightHandLeft", throwIfNotFound: true);
             m_Keyboard_FightHandRight = m_Keyboard.FindAction("FightHandRight", throwIfNotFound: true);
             m_Keyboard_FightKick = m_Keyboard.FindAction("FightKick", throwIfNotFound: true);
+            m_Keyboard_Dance = m_Keyboard.FindAction("Dance", throwIfNotFound: true);
         }
 
         ~@AutoPlayerInputActions()
@@ -381,6 +402,7 @@ namespace BufferZonePrologue
         private readonly InputAction m_Keyboard_FightHandLeft;
         private readonly InputAction m_Keyboard_FightHandRight;
         private readonly InputAction m_Keyboard_FightKick;
+        private readonly InputAction m_Keyboard_Dance;
         /// <summary>
         /// Provides access to input actions defined in input action map "Keyboard".
         /// </summary>
@@ -420,6 +442,10 @@ namespace BufferZonePrologue
             /// Provides access to the underlying input action "Keyboard/FightKick".
             /// </summary>
             public InputAction @FightKick => m_Wrapper.m_Keyboard_FightKick;
+            /// <summary>
+            /// Provides access to the underlying input action "Keyboard/Dance".
+            /// </summary>
+            public InputAction @Dance => m_Wrapper.m_Keyboard_Dance;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -467,6 +493,9 @@ namespace BufferZonePrologue
                 @FightKick.started += instance.OnFightKick;
                 @FightKick.performed += instance.OnFightKick;
                 @FightKick.canceled += instance.OnFightKick;
+                @Dance.started += instance.OnDance;
+                @Dance.performed += instance.OnDance;
+                @Dance.canceled += instance.OnDance;
             }
 
             /// <summary>
@@ -499,6 +528,9 @@ namespace BufferZonePrologue
                 @FightKick.started -= instance.OnFightKick;
                 @FightKick.performed -= instance.OnFightKick;
                 @FightKick.canceled -= instance.OnFightKick;
+                @Dance.started -= instance.OnDance;
+                @Dance.performed -= instance.OnDance;
+                @Dance.canceled -= instance.OnDance;
             }
 
             /// <summary>
@@ -588,6 +620,13 @@ namespace BufferZonePrologue
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnFightKick(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Dance" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnDance(InputAction.CallbackContext context);
         }
     }
 }
