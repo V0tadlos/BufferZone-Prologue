@@ -3026,8 +3026,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d71d7df6f187dd941a055b6fcaccb773, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.ViewController
-<<<<<<< HEAD
-=======
 --- !u!114 &2264010859529762938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3044,10 +3042,6 @@ MonoBehaviour:
   m_RightHand: {fileID: 8440772203662797122}
   m_LeftHand: {fileID: 5114128032152245157}
   m_Leg: {fileID: 7703147316649186004}
-<<<<<<< HEAD
->>>>>>> bcf5f6c8e0a86ded4c21f2d588a649e7335002b2
-=======
->>>>>>> bcf5f6c8e0a86ded4c21f2d588a649e7335002b2
 --- !u!1 &8383808641321953966
 GameObject:
   m_ObjectHideFlags: 0

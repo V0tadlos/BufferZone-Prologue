@@ -17,8 +17,6 @@ namespace AbstractCode
         protected Collider m_Collider;
         protected int m_DamageAmount;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
         public enum DamageType
         {
             DamageRightHand,
@@ -32,34 +30,6 @@ namespace AbstractCode
         private void Awake()
         {
             m_Collider = m_DamageObject.GetComponent<Collider>();
-=======
-=======
->>>>>>> bcf5f6c8e0a86ded4c21f2d588a649e7335002b2
-        [SerializeField] protected GameObject m_RightHand;
-        protected Collider m_ColliderRightHand;
-        protected int m_DamageRightHand;
-
-        [Header("Коллайдер левой руки.")]
-
-        [SerializeField] protected GameObject m_LeftHand;
-        protected Collider m_ColliderLeftHand;
-        protected int m_DamageLeftHand;
-
-        [Header("Коллайдер ноги.")]
-
-        [SerializeField] protected GameObject m_Leg;
-        protected Collider m_ColliderLeg;
-        protected int m_DamageLeg;
-
-        private void Awake()
-        {
-            m_ColliderRightHand = m_RightHand.GetComponent<Collider>();
-            m_ColliderLeftHand = m_LeftHand.GetComponent<Collider>();
-            m_ColliderLeg = m_Leg.GetComponent<Collider>();
-<<<<<<< HEAD
->>>>>>> bcf5f6c8e0a86ded4c21f2d588a649e7335002b2
-=======
->>>>>>> bcf5f6c8e0a86ded4c21f2d588a649e7335002b2
 
             GetParametersFromAsset(m_UnitAsset);
             print(m_CurrentDamage);
