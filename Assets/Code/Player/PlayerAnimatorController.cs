@@ -12,7 +12,7 @@ namespace BufferZonePrologue
     /// </summary>
     public class PlayerAnimatorController : MonoBehaviour
     {
-        private static class AnimStringsHash
+        private static class PlayerAnimStringsHash
         {
             //Ходим.
             public static readonly int hash_IsWalkForward = Animator.StringToHash("IsWalkForward");
@@ -31,16 +31,21 @@ namespace BufferZonePrologue
             public static readonly int hash_FightHandLeft = Animator.StringToHash("FightHandLeft");
             public static readonly int hash_FightHandRight = Animator.StringToHash("FightHandRight");
             public static readonly int hash_FightKick = Animator.StringToHash("FightKick");
+
+            //Прочее
+            public static readonly int hash_Death = Animator.StringToHash("IsDeath");
+            public static readonly int hash_Damage = Animator.StringToHash("IsDamage");
+            public static readonly int hash_Dance = Animator.StringToHash("IsDance");
         }
         [Header("PlayerAnimatorController.")]
 
         private readonly int[] m_Hashes = new int[]
         {
-            AnimStringsHash.hash_IsWalkForward,
-            AnimStringsHash.hash_IsWalkUpRight,
-            AnimStringsHash.hash_IsWalkDownRight,
-            AnimStringsHash.hash_IsWalkUpLeft,
-            AnimStringsHash.hash_IsWalkDownLeft,
+            PlayerAnimStringsHash.hash_IsWalkForward,
+            PlayerAnimStringsHash.hash_IsWalkUpRight,
+            PlayerAnimStringsHash.hash_IsWalkDownRight,
+            PlayerAnimStringsHash.hash_IsWalkUpLeft,
+            PlayerAnimStringsHash.hash_IsWalkDownLeft,
         };
         //Аниматор персонажа.
         private Animator m_Animator;
@@ -57,19 +62,29 @@ namespace BufferZonePrologue
         //Проверка земли
         private GroundCheck m_GroundChecking;
 
+        //Дестракабл игрока
+        private DestructiblePlayer m_DestructiblePlayer;
+
+        //Флаг смерти игрока.
+        private bool IsDeath = false;
         private void Awake()
         {
             m_Animator = GetComponent<Animator>();
             m_PlayerInputAction = GetComponent<PlayerInputAction>();
             m_ViewController = GetComponent<ViewController>();
             m_GroundChecking = GetComponentInChildren<GroundCheck>();
+            m_DestructiblePlayer = GetComponentInChildren<DestructiblePlayer>();
 
             m_PlayerInputAction.m_JumpStartEvent.AddListener(PlayerJumpAnimationStart);
             m_GroundChecking.m_JumpFinish.AddListener(PlayerJumpAnimationFinish);
 
-            m_PlayerInputAction.m_FightHandLeftVvod.AddListener(FightHandLeft);
-            m_PlayerInputAction.m_FightHandRightVvod.AddListener(FightHandRight);
-            m_PlayerInputAction.m_FightKickVvod.AddListener(FightKick);
+            m_PlayerInputAction.m_FightHandLeftVvod.AddListener(FightHandLeftAnimation);
+            m_PlayerInputAction.m_FightHandRightVvod.AddListener(FightHandRightAnimation);
+            m_PlayerInputAction.m_FightKickVvod.AddListener(FightKickAnimation);
+
+            m_PlayerInputAction.m_DanceVvod.AddListener(DanceAnimation);
+            m_DestructiblePlayer.EventOnDeath.AddListener(DeathAnimation);
+            m_DestructiblePlayer.EventOnDamage.AddListener(DamageAnimation);
         }
 
         private void Update()
@@ -96,9 +111,14 @@ namespace BufferZonePrologue
             m_PlayerInputAction.m_JumpStartEvent.RemoveListener(PlayerJumpAnimationStart);
             m_GroundChecking.m_JumpFinish.RemoveListener(PlayerJumpAnimationFinish);
 
-            m_PlayerInputAction.m_FightHandLeftVvod.RemoveListener(FightHandLeft);
-            m_PlayerInputAction.m_FightHandRightVvod.RemoveListener(FightHandRight);
-            m_PlayerInputAction.m_FightKickVvod.RemoveListener(FightKick);
+            m_PlayerInputAction.m_FightHandLeftVvod.RemoveListener(FightHandLeftAnimation);
+            m_PlayerInputAction.m_FightHandRightVvod.RemoveListener(FightHandRightAnimation);
+            m_PlayerInputAction.m_FightKickVvod.RemoveListener(FightKickAnimation);
+
+            m_PlayerInputAction.m_DanceVvod.RemoveListener(DanceAnimation);
+            m_DestructiblePlayer.EventOnDeath.RemoveListener(DeathAnimation);
+            m_DestructiblePlayer.EventOnDamage.RemoveListener(DamageAnimation);
+
         }
         private void PlayerAnimation(float SpeedLRVvod, float SpeedUDVvod, m_Direction currentDir, float RunVvod)
         {
@@ -107,15 +127,15 @@ namespace BufferZonePrologue
             {
 
                 // Движение строго по горизонтали (или по диагонали в сторону взгляда)
-                (not 0, _, _) => AnimStringsHash.hash_IsWalkForward,
+                (not 0, _, _) => PlayerAnimStringsHash.hash_IsWalkForward,
 
                 // Движение строго вверх/вниз при взгляде вправо
-                (0, > 0, m_Direction.Right) => AnimStringsHash.hash_IsWalkUpRight,
-                (0, < 0, m_Direction.Right) => AnimStringsHash.hash_IsWalkDownRight,
+                (0, > 0, m_Direction.Right) => PlayerAnimStringsHash.hash_IsWalkUpRight,
+                (0, < 0, m_Direction.Right) => PlayerAnimStringsHash.hash_IsWalkDownRight,
 
                 // Движение строго вверх/вниз при взгляде влево
-                (0, > 0, m_Direction.Left) => AnimStringsHash.hash_IsWalkUpLeft,
-                (0, < 0, m_Direction.Left) => AnimStringsHash.hash_IsWalkDownLeft,
+                (0, > 0, m_Direction.Left) => PlayerAnimStringsHash.hash_IsWalkUpLeft,
+                (0, < 0, m_Direction.Left) => PlayerAnimStringsHash.hash_IsWalkDownLeft,
 
                 // Если персонаж стоит на месте
                 _                          => 0
@@ -123,7 +143,7 @@ namespace BufferZonePrologue
 
             //Бег — флаг поверх ходьбы
             bool isRunning = RunVvod > 0 && activeHash != 0;
-            m_Animator.SetBool(AnimStringsHash.hash_IsRun, isRunning);
+            m_Animator.SetBool(PlayerAnimStringsHash.hash_IsRun, isRunning);
 
             // Обновляем флаг движения
             //IsMoving = targetAnimation != null;
@@ -180,11 +200,11 @@ namespace BufferZonePrologue
 
         private void PlayerJumpAnimationStart()
         {
-            m_Animator.SetBool(AnimStringsHash.hash_IsJump, true);
+            m_Animator.SetBool(PlayerAnimStringsHash.hash_IsJump, true);
         }
         private void PlayerJumpAnimationFinish()
         {
-            m_Animator.SetBool(AnimStringsHash.hash_IsJump, false);
+            m_Animator.SetBool(PlayerAnimStringsHash.hash_IsJump, false);
         }
 
         // Обновляем все параметры аниматора
@@ -193,29 +213,49 @@ namespace BufferZonePrologue
             for (int i = 0; i < m_Hashes.Length; i++)
             {
                 int hash = m_Hashes[i];
-                if (hash == AnimStringsHash.hash_IsRun) continue;
+                if (hash == PlayerAnimStringsHash.hash_IsRun) continue;
                 // Если мы просто ИДЕМ или СТОИМ: включаем только одну нужную анимацию, остальные гасим
                 m_Animator.SetBool(hash, hash == activeHash);
             }
         }
 
-        private void FightHandLeft()
+        private void FightHandLeftAnimation()
         {
-            //Боевка
             
-            m_Animator.SetTrigger(AnimStringsHash.hash_FightHandLeft);
+            m_Animator.SetTrigger(PlayerAnimStringsHash.hash_FightHandLeft);
         }
-        private void FightHandRight()
+        private void FightHandRightAnimation()
         {
-            //Боевка
             
-            m_Animator.SetTrigger(AnimStringsHash.hash_FightHandRight);
+            m_Animator.SetTrigger(PlayerAnimStringsHash.hash_FightHandRight);
         }
-        private void FightKick()
+        private void FightKickAnimation()
         {
-            //Боевка
             
-            m_Animator.SetTrigger(AnimStringsHash.hash_FightKick);
+            m_Animator.SetTrigger(PlayerAnimStringsHash.hash_FightKick);
+        }
+        private void DanceAnimation()
+        {
+            m_Animator.SetTrigger(PlayerAnimStringsHash.hash_Dance);
+        }
+        private void DamageAnimation()
+        {
+            if (IsDeath == true)
+            {
+                return;
+            }
+                m_Animator.SetTrigger(PlayerAnimStringsHash.hash_Damage);
+        }
+        private void DeathAnimation()
+        {
+            if(IsDeath == true)
+            {
+                return;
+            }
+            
+            IsDeath = true;
+            m_Animator.SetBool(PlayerAnimStringsHash.hash_Death, true);
+            
         }
     }
 }

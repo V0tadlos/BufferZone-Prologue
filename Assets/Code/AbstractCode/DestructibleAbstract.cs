@@ -41,6 +41,10 @@ namespace  AbstractCode
         [SerializeField] protected UnityEvent m_EventOnDeath;
         public UnityEvent EventOnDeath => m_EventOnDeath;
 
+        [Header("Событие получения урона.")]
+        [SerializeField] protected UnityEvent m_EventOnDamage;
+        public UnityEvent EventOnDamage => m_EventOnDamage;
+
 
         [Header("Префаб, эффекты уничтожения.")]
         [SerializeField] protected ImpactEffectAbstract m_ExplosionPrefab;
@@ -84,13 +88,17 @@ namespace  AbstractCode
                 return;
             }
             int takeDamage =  damage - m_Armor;
-
+            m_EventOnDamage?.Invoke();
             if (takeDamage > 0)
             {
                 m_CurrentHitPoints -= takeDamage;
+                if(m_CurrentHitPoints <= 0)
+                {
+                    m_CurrentHitPoints = 0;
+                }
             }
             
-            if (m_CurrentHitPoints < 0)
+            if (m_CurrentHitPoints <= 0)
             {
                 OnDeath();
             }
@@ -116,7 +124,7 @@ namespace  AbstractCode
                 explosion.transform.position = transform.position;
             }
 
-            Destroy(gameObject);
+            //Destroy(gameObject);
 
             m_EventOnDeath?.Invoke();
         }
