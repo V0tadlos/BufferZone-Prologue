@@ -2711,8 +2711,9 @@ GameObject:
   m_Component:
   - component: {fileID: 5263517457441377298}
   - component: {fileID: 3275368213300503297}
+  - component: {fileID: 2704280391058672217}
   m_Layer: 0
-  m_Name: HitBoxColliderRightHand
+  m_Name: HitBoxColliderRightLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2754,6 +2755,21 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.50000024
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2704280391058672217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7703147316649186004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab79d513dee8fa94c8157fd5decc0e44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.HitBoxColliderPlayer
+  m_UnitAsset: {fileID: 11400000, guid: a0d9b63cb204b924ea6cba41f5ff28b1, type: 2}
+  m_DamageObject: {fileID: 7703147316649186004}
+  damageType: 2
 --- !u!1 &8065492363191119708
 GameObject:
   m_ObjectHideFlags: 0
@@ -2835,7 +2851,6 @@ GameObject:
   - component: {fileID: -178540047821936915}
   - component: {fileID: 4687674654145215192}
   - component: {fileID: -3755017402307630328}
-  - component: {fileID: 2264010859529762938}
   m_Layer: 0
   m_Name: BorisSVolosami
   m_TagString: Untagged
@@ -2954,6 +2969,9 @@ MonoBehaviour:
   m_EventOnDeath:
     m_PersistentCalls:
       m_Calls: []
+  m_EventOnDamage:
+    m_PersistentCalls:
+      m_Calls: []
   m_ExplosionPrefab: {fileID: 0}
   m_ScoreValue: 0
 --- !u!114 &-178540047821936915
@@ -2981,6 +2999,9 @@ MonoBehaviour:
   m_FightKickVvod:
     m_PersistentCalls:
       m_Calls: []
+  m_DanceVvod:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &4687674654145215192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3005,6 +3026,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d71d7df6f187dd941a055b6fcaccb773, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.ViewController
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
 --- !u!114 &2264010859529762938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3017,10 +3042,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab79d513dee8fa94c8157fd5decc0e44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.HitBoxColliderPlayer
-  m_UnitAsset: {fileID: 0}
-  m_ColliderRightHand: {fileID: 0}
-  m_ColliderLeftHand: {fileID: 0}
-  m_ColliderLeg: {fileID: 0}
+  m_UnitAsset: {fileID: 11400000, guid: a0d9b63cb204b924ea6cba41f5ff28b1, type: 2}
+  m_RightHand: {fileID: 8440772203662797122}
+  m_LeftHand: {fileID: 5114128032152245157}
+  m_Leg: {fileID: 7703147316649186004}
+<<<<<<< HEAD
+>>>>>>> bcf5f6c8e0a86ded4c21f2d588a649e7335002b2
+=======
+>>>>>>> bcf5f6c8e0a86ded4c21f2d588a649e7335002b2
+>>>>>>> bb1fcb66a86ade160be6543f0be5a1f156d65fee
 --- !u!1 &8383808641321953966
 GameObject:
   m_ObjectHideFlags: 0

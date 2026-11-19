@@ -11,7 +11,7 @@ namespace AbstractCode
         [Header("DamageZoneSingleAbstract.")]
 
         [Header("Кол-во урона в зоне.")]
-        [SerializeField] private int m_Damage;
+        [SerializeField] protected int m_Damage;
         protected void OnTriggerEnter(Collider collision)
         {
             var dest = collision.GetComponentInParent<DestructibleAbstract>();
