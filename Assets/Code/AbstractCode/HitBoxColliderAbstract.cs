@@ -32,7 +32,6 @@ namespace AbstractCode
             m_Collider = m_DamageObject.GetComponent<Collider>();
 
             GetParametersFromAsset(m_UnitAsset);
-            print(m_CurrentDamage);
         }
 
         private void Update()

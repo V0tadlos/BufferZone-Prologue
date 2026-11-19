@@ -1440,6 +1440,7 @@ GameObject:
   - component: {fileID: 4524827640693260402}
   - component: {fileID: 1139828275617452515}
   - component: {fileID: 8387677567630568736}
+  - component: {fileID: 3674710445336543548}
   m_Layer: 0
   m_Name: HitBoxColliderLeftHand
   m_TagString: Untagged
@@ -1510,6 +1511,21 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &3674710445336543548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5114128032152245157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab79d513dee8fa94c8157fd5decc0e44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.HitBoxColliderPlayer
+  m_UnitAsset: {fileID: 11400000, guid: a0d9b63cb204b924ea6cba41f5ff28b1, type: 2}
+  m_DamageObject: {fileID: 5114128032152245157}
+  damageType: 1
 --- !u!1 &5180547418637249615
 GameObject:
   m_ObjectHideFlags: 0
@@ -2727,13 +2743,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7703147316649186004}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.064, z: -0.022}
+  m_LocalRotation: {x: -0.07804862, y: 0.000000014901156, z: -0, w: 0.99694955}
+  m_LocalPosition: {x: 0.0000009983778, y: 0.06401288, z: -0.021999212}
   m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3522805059193280879}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -8.953, y: 0, z: 0}
 --- !u!135 &3275368213300503297
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -2753,7 +2769,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.50000024
+  m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &2704280391058672217
 MonoBehaviour:
@@ -3100,6 +3116,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3288851517048605093}
   - component: {fileID: 8126948132248312550}
+  - component: {fileID: 6431015481434527231}
   m_Layer: 0
   m_Name: HitBoxColliderRightHand
   m_TagString: Untagged
@@ -3143,6 +3160,21 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.50000024
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6431015481434527231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8440772203662797122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab79d513dee8fa94c8157fd5decc0e44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.HitBoxColliderPlayer
+  m_UnitAsset: {fileID: 11400000, guid: a0d9b63cb204b924ea6cba41f5ff28b1, type: 2}
+  m_DamageObject: {fileID: 8440772203662797122}
+  damageType: 0
 --- !u!1 &8471828551907930595
 GameObject:
   m_ObjectHideFlags: 0

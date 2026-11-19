@@ -79,8 +79,10 @@ namespace BufferZonePrologue
             } 
             
             IsDeath = true;
+            //Сбрасываем триггер урона, если он успел сработать в этом же кадре
+            m_Animator.ResetTrigger(EnemyAnimStringsHash.hash_Damage);
+
             m_Animator.SetBool(EnemyAnimStringsHash.hash_Death, true);
-            
         }
     }
 }

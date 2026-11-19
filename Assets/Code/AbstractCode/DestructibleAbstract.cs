@@ -97,7 +97,7 @@ namespace  AbstractCode
                     m_CurrentHitPoints = 0;
                 }
             }
-            
+            print(damage);
             if (m_CurrentHitPoints <= 0)
             {
                 OnDeath();
