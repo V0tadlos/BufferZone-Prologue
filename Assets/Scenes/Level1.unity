@@ -535,9 +535,6 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
 <<<<<<< HEAD
-  m_LocalPosition: {x: 5, y: 0, z: 5}
-=======
-<<<<<<< HEAD
 <<<<<<< HEAD
   m_LocalPosition: {x: 5, y: 0, z: 5}
 =======
@@ -546,7 +543,6 @@ Transform:
 =======
   m_LocalPosition: {x: 5, y: 1, z: 0}
 >>>>>>> bcf5f6c8e0a86ded4c21f2d588a649e7335002b2
->>>>>>> bb1fcb66a86ade160be6543f0be5a1f156d65fee
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

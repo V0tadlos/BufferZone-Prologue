@@ -18,25 +18,13 @@ namespace AbstractCode
         protected int m_DamageAmount;
 
 <<<<<<< HEAD
-=======
 <<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> bb1fcb66a86ade160be6543f0be5a1f156d65fee
         public enum DamageType
         {
             DamageRightHand,
             DamageLeftHand,
             DamageLeg
         }
-<<<<<<< HEAD
-
-        [SerializeField] protected DamageType damageType;
-        protected int m_CurrentDamage;
-
-        private void Awake()
-        {
-            m_Collider = m_DamageObject.GetComponent<Collider>();
-=======
 
         [SerializeField] protected DamageType damageType;
         protected int m_CurrentDamage;
@@ -72,7 +60,6 @@ namespace AbstractCode
 >>>>>>> bcf5f6c8e0a86ded4c21f2d588a649e7335002b2
 =======
 >>>>>>> bcf5f6c8e0a86ded4c21f2d588a649e7335002b2
->>>>>>> bb1fcb66a86ade160be6543f0be5a1f156d65fee
 
             GetParametersFromAsset(m_UnitAsset);
             print(m_CurrentDamage);
