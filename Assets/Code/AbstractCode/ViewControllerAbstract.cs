@@ -7,7 +7,7 @@ namespace AbstractCode
     /// Скрипт определяет в какую сторону смотрит юнит.
     /// Измеряет локальную координату forward с глобальными right и left.
     /// </summary>
-    public class ViewControllerAbstract : MonoBehaviour
+    public abstract class ViewControllerAbstract : MonoBehaviour
     {
         [Header("ViewControllerAbstract.")]
 

@@ -42,8 +42,11 @@ namespace BufferZonePrologue
         private Animator m_Animator;
 
         //Переменные для ввода.
+
         private float m_SpeedLRVvod;
         public float SpeedLRVvod => m_SpeedLRVvod;
+
+
         private float m_SpeedUDVvod;
         public float SpeedUDVvod => m_SpeedUDVvod;
 
@@ -56,15 +59,22 @@ namespace BufferZonePrologue
         public UnityEvent m_FightHandLeftVvod = new UnityEvent();
         public UnityEvent m_FightHandRightVvod = new UnityEvent();
         public UnityEvent m_FightKickVvod = new UnityEvent();
+        public UnityEvent m_DanceVvod = new UnityEvent();
 
         //Контроллер, который следит за направлением персонажа.
         private ViewController m_ViewController;
+
+        //Дестракабл игрока
+        private DestructiblePlayer m_DestructiblePlayer;
         private void Awake()
         {
             m_AutoPlayerInputActions = new AutoPlayerInputActions();
 
             m_Rigidbody = GetComponent<Rigidbody>();
+
             m_ViewController = GetComponent<ViewController>();
+
+            m_DestructiblePlayer = GetComponent<DestructiblePlayer>();
 
             m_GroundChecking = GetComponentInChildren<GroundCheck>();
 
@@ -78,6 +88,8 @@ namespace BufferZonePrologue
 
             m_JumpStartEvent.AddListener(JumpControlStart);
             m_GroundChecking.m_JumpFinish.AddListener(JumpControlFinish);
+
+            m_DestructiblePlayer.EventOnDeath.AddListener(DeathEvent);
         }
 
         private void Update()
@@ -122,6 +134,10 @@ namespace BufferZonePrologue
             {
                 m_FightKickVvod.Invoke();
             }
+            if(m_AutoPlayerInputActions.Keyboard.Dance.triggered == true)
+            {
+                m_DanceVvod.Invoke();
+            }
 
         }
 
@@ -133,7 +149,8 @@ namespace BufferZonePrologue
         private void OnDestroy()
         {
             m_JumpStartEvent.RemoveListener(JumpControlStart);
-            m_GroundChecking.m_JumpFinish.RemoveListener(JumpControlFinish);
+            m_GroundChecking.m_JumpFinish.RemoveListener(JumpControlFinish); 
+            m_DestructiblePlayer.EventOnDeath.RemoveListener(DeathEvent);
         }
 
         /// <summary>
@@ -222,6 +239,11 @@ namespace BufferZonePrologue
         {
             m_PlayerWalkingSpeed = m_UnitAsset.moveWalkingSpeed;
             m_PlayerRunningSpeed = m_UnitAsset.moveRunningSpeed;
+        }
+
+        private void DeathEvent()
+        {
+            OnDisable();
         }
     }
 }
