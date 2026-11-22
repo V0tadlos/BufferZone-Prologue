@@ -1612,7 +1612,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.33
+  m_Radius: 0.3
   m_Height: 1.9499851
   m_Direction: 1
   m_Center: {x: 0.004165739, y: 0.8499077, z: 0.031242907}
@@ -1635,7 +1635,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.76
+  m_Radius: 0.33
   m_Height: 2.18
   m_Direction: 1
   m_Center: {x: 0.004165739, y: 0.8499077, z: 0.031242907}

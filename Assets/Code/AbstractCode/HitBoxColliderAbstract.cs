@@ -14,6 +14,7 @@ namespace AbstractCode
 
         [Header("GameObject, который наносит урон.")]
         [SerializeField] protected GameObject m_DamageObject;
+
         protected Collider m_Collider;
         protected int m_DamageAmount;
 
@@ -30,7 +31,7 @@ namespace AbstractCode
         private void Awake()
         {
             m_Collider = m_DamageObject.GetComponent<Collider>();
-
+            m_Collider.enabled = false;
             GetParametersFromAsset(m_UnitAsset);
         }
 
@@ -54,7 +55,18 @@ namespace AbstractCode
                 if(dest != null)
                 {
                     dest.ApplyDamage(m_CurrentDamage);
+                    // Выключаем коллайдер после первого касания, чтобы не ударить дважды за взмах
+                    SetHitBoxActive(false); 
                 }
+            }
+        }
+
+        // Метод управления коллайдером
+        public void SetHitBoxActive(bool isActive)
+        {
+            if (m_Collider != null)
+            {
+                m_Collider.enabled = isActive;
             }
         }
 

@@ -54,10 +54,6 @@ namespace  AbstractCode
         [SerializeField] protected int m_ScoreValue;
         public int ScoreValue => m_ScoreValue;
 
-        
-
-
-
         protected virtual void Awake()
         {
             GetParametersFromAsset(asset);
@@ -97,7 +93,6 @@ namespace  AbstractCode
                     m_CurrentHitPoints = 0;
                 }
             }
-            print(damage);
             if (m_CurrentHitPoints <= 0)
             {
                 OnDeath();
