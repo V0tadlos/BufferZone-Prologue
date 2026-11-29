@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 namespace AbstractCode
 {
@@ -9,10 +10,10 @@ namespace AbstractCode
     {
         [Header("HitBoxColliderAbstract.")]
 
-        [Header("UnitAsset с настройками.")]
+        [Tooltip("UnitAsset с настройками.")]
         [SerializeField] protected UnitAsset m_UnitAsset;
 
-        [Header("GameObject, который наносит урон.")]
+        [Tooltip("GameObject, который наносит урон.")]
         [SerializeField] protected GameObject m_DamageObject;
 
         protected Collider m_Collider;
@@ -25,8 +26,17 @@ namespace AbstractCode
             DamageLeg
         }
 
+        [Tooltip("Выберите конечность с коллайдером.")]
         [SerializeField] protected DamageType damageType;
         protected int m_CurrentDamage;
+
+        private Coroutine m_AttackCoroutine;
+
+        [Header("Тайминги удара (в секундах)")]
+        [Tooltip("Задержка перед включением коллайдера (время на замах)")]
+        [SerializeField] protected float m_StartDelay = 0.2f;
+        [Tooltip("Сколько секунд коллайдер будет активен во время удара")]
+        [SerializeField] protected float m_ActiveDuration = 0.25f;
 
         private void Awake()
         {
@@ -55,10 +65,46 @@ namespace AbstractCode
                 if(dest != null)
                 {
                     dest.ApplyDamage(m_CurrentDamage);
+                    print(m_CurrentDamage);
                     // Выключаем коллайдер после первого касания, чтобы не ударить дважды за взмах
                     SetHitBoxActive(false); 
                 }
             }
+        }
+
+        // ВЫЗЫВАЕМ ЭТОТ МЕТОД КОДОМ ПРИ СТАРТЕ АТАКИ
+        public void StartAttackHitBox()
+        {
+            // Если предыдущий удар еще не закончился, сбрасываем таймер
+            if (m_AttackCoroutine != null)
+            {
+                StopCoroutine(m_AttackCoroutine);
+            }
+
+            m_AttackCoroutine = StartCoroutine(HitBoxTimerRoutine());
+        }
+
+        // Метод для принудительной остановки (например, если персонажа ударили и сбили атаку)
+        public void CancelAttackHitBox()
+        {
+            if (m_AttackCoroutine != null)
+            {
+                StopCoroutine(m_AttackCoroutine);
+            }
+            SetHitBoxActive(false);
+        }
+
+        private IEnumerator HitBoxTimerRoutine()
+        {
+            // 1. Ждем, пока персонаж делает замах
+            yield return new WaitForSeconds(m_StartDelay);
+
+            // 2. Включаем коллайдер на время самого удара
+            SetHitBoxActive(true);
+            yield return new WaitForSeconds(m_ActiveDuration);
+
+            // 3. Выключаем коллайдер
+            SetHitBoxActive(false);
         }
 
         // Метод управления коллайдером
@@ -90,9 +136,6 @@ namespace AbstractCode
                 default: m_CurrentDamage = 0;
                     break;
             }
-            
-            //m_DamageLeftHand = asset.damageLeftHand;
-           //m_DamageLeg = asset.damageLeg;
         }
     }
 }

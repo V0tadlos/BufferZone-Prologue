@@ -67,6 +67,13 @@ namespace BufferZonePrologue
 
         //Флаг смерти игрока.
         private bool IsDeath = false;
+
+        [Header("Хитбоксы конечностей")]
+        [SerializeField] private HitBoxColliderPlayer m_RightHandHitBox;
+        [SerializeField] private HitBoxColliderPlayer m_LeftHandHitBox;
+        [SerializeField] private HitBoxColliderPlayer m_LegHitBox;
+
+
         private void Awake()
         {
             m_Animator = GetComponent<Animator>();
@@ -223,16 +230,19 @@ namespace BufferZonePrologue
         {
             
             m_Animator.SetTrigger(PlayerAnimStringsHash.hash_FightHandLeft);
+            m_LeftHandHitBox.StartAttackHitBox();
         }
         private void FightHandRightAnimation()
         {
             
             m_Animator.SetTrigger(PlayerAnimStringsHash.hash_FightHandRight);
+            m_RightHandHitBox.StartAttackHitBox();
         }
         private void FightKickAnimation()
         {
             
             m_Animator.SetTrigger(PlayerAnimStringsHash.hash_FightKick);
+            m_LegHitBox.StartAttackHitBox();
         }
         private void DanceAnimation()
         {
@@ -245,6 +255,9 @@ namespace BufferZonePrologue
                 return;
             }
                 m_Animator.SetTrigger(PlayerAnimStringsHash.hash_Damage);
+            m_LegHitBox.CancelAttackHitBox();
+            m_RightHandHitBox.CancelAttackHitBox();
+            m_LeftHandHitBox.CancelAttackHitBox();
         }
         private void DeathAnimation()
         {
@@ -255,7 +268,9 @@ namespace BufferZonePrologue
             
             IsDeath = true;
             m_Animator.SetBool(PlayerAnimStringsHash.hash_Death, true);
-            
+            m_LegHitBox.CancelAttackHitBox();
+            m_RightHandHitBox.CancelAttackHitBox();
+            m_LeftHandHitBox.CancelAttackHitBox();
         }
     }
 }

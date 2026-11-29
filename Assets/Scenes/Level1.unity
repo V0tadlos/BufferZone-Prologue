@@ -398,7 +398,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.PrefabSpawner
   m_PrefabSpawnPoint: {fileID: 1043243285}
   m_Prefab: {fileID: 4651113820774128061, guid: 0ed3eff1305a3d24d8078e53507b5720, type: 3}
-  m_TimeSpawnDelay: 0
+  m_TimeSpawnDelay: 2
 --- !u!4 &1043243285
 Transform:
   m_ObjectHideFlags: 0
