@@ -10,6 +10,7 @@ namespace AbstractCode
     public abstract class GroundCheckAbstract : MonoBehaviour
     {
         [Header("GroundCheckAbstract.")]
+        [SerializeField] private string m_GroundTag = "Ground";
         protected bool m_IsGrounded;
         public bool m_IsGroundedPublic => m_IsGrounded;
 
@@ -17,7 +18,7 @@ namespace AbstractCode
 
         public UnityEvent m_JumpFinish = new UnityEvent();
 
-        protected void OnTriggerEnter(Collider collision)
+        /*protected void OnTriggerEnter(Collider collision)
         {
             // Игнорируем, если столкнулись с самим собой, своим родителем 
             // или любым объектом внутри нашей иерархии
@@ -30,35 +31,26 @@ namespace AbstractCode
             {
                 m_IsGrounded = true;
             }
-        }
+        }*/
         protected void OnTriggerStay(Collider collision)
         {
-            // Игнорируем, если столкнулись с самим собой, своим родителем 
-            // или любым объектом внутри нашей иерархии
-            if (collision.transform.IsChildOf(this.transform) || this.transform.IsChildOf(collision.transform))
+            // Игнорируем всё, у чего нет нужного тега
+            if (collision.gameObject.CompareTag(m_GroundTag) == false)
             {
                 return;
             }
-
-            if (collision.transform.root != this.transform.root)
-            {
-                m_IsGrounded = true;
-            }
+            m_IsGrounded = true;
         }
+
         protected void OnTriggerExit(Collider collision)
         {
-            // Игнорируем, если столкнулись с самим собой, своим родителем 
-            // или любым объектом внутри нашей иерархии
-            if (collision.transform.IsChildOf(this.transform) || this.transform.IsChildOf(collision.transform))
+            if (collision.gameObject.CompareTag(m_GroundTag) == false)
             {
                 return;
             }
-
-            if (collision.transform.root != this.transform.root)
-            {
-                m_IsGrounded = false;
-            }
+            m_IsGrounded = false;
         }
+
         private void Update()
         {
             // Проверяем, сейчас true и раньше было false

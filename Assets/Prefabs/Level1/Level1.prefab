@@ -3592,7 +3592,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4662252518609979202}
-  m_Material: {fileID: 13400000, guid: 63a7b0984c56c9e449b6e4b68c6d0538, type: 2}
+  m_Material: {fileID: 13400000, guid: de407fa1dbd664245afe62374f603052, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -3710,7 +3710,7 @@ GameObject:
   - component: {fileID: 5135742512390782879}
   m_Layer: 0
   m_Name: "\u0422\u0440\u0430\u0432\u0430\u0412\u0445\u043E\u0434"
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3875,7 +3875,7 @@ GameObject:
   - component: {fileID: 4337947862205397497}
   m_Layer: 0
   m_Name: "\u0410\u0441\u0444\u0430\u043B\u044C\u0442\u041D\u0430\u0412\u0445\u043E\u0434\u0435"
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6355,7 +6355,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8231639041477271040}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: de407fa1dbd664245afe62374f603052, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

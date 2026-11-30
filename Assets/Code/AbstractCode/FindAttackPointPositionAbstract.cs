@@ -23,22 +23,30 @@ namespace AbstractCode
         [SerializeField] protected VisualZoneAbstract m_VisualZone; 
 
         [Header("игрок в зоне — да/нет.")]
-        protected bool m_SeePlayer; 
+        protected bool m_SeePlayer;
+
+        private AttackPointPositionAbstract[] m_PlayerPoints;
+
+        private DestructibleAbstract m_Destructible;
 
         private void Awake()
         {
             var playerInput = FindAnyObjectByType<PlayerInputAction>();
             m_Player = playerInput.transform;
+            m_PlayerPoints = m_Player.GetComponentsInChildren<AttackPointPositionAbstract>();
             m_EnemySpeed = m_UnitAsset.moveWalkingSpeed;
+            m_Destructible = GetComponent<DestructibleAbstract>();
 
             m_VisualZone.OnEnter.AddListener(OnPlayerEnterZone);
             m_VisualZone.OnExit.AddListener(OnPlayerExitZone);
+            m_Destructible.EventOnDeath.AddListener(ClearPoint);
         }
 
 
         private void OnPlayerEnterZone()
         {
             m_SeePlayer = true;
+            // при входе ищем точку сразу, без задержки
         }
 
         private void OnPlayerExitZone()
@@ -60,29 +68,38 @@ namespace AbstractCode
                 return;
             }
 
-            // точки ещё нет — ищем свободную
+            // По умолчанию дистанция до лучшей точки бесконечная
+            float bestDist = float.MaxValue;
+
+            // Если точка уже есть — запоминаем расстояние до неё (с запасом 0.5м от дёрганий)
+            if (m_MyPoint != null)
+            {
+                bestDist = Vector3.Distance(transform.position, m_MyPoint.transform.position) - 0.5f;
+            }
+
+            // Проверяем все точки игрока на более близкую
+            foreach (AttackPointPositionAbstract p in m_PlayerPoints)
+            {
+                // Пропускаем точки, занятые другими врагами (но свою текущую не пропускаем)
+                if (p.m_Busy && p != m_MyPoint) continue;
+
+                float dist = Vector3.Distance(transform.position, p.transform.position);
+                if (dist < bestDist)
+                {
+                    // Освобождаем старую точку и занимаем новую
+                    if (m_MyPoint != null) m_MyPoint.m_Busy = false;
+
+                    m_MyPoint = p;
+                    m_MyPoint.m_Busy = true;
+                    bestDist = dist;
+                }
+            }
+
+
+            // точки ещё нет, ищем свободную
             if (m_MyPoint == null)
             {
-                AttackPointPositionAbstract[] points =
-                    m_Player.GetComponentsInChildren<AttackPointPositionAbstract>();
-
-                float bestDist = float.MaxValue;
-                foreach (AttackPointPositionAbstract p in points)
-                {
-                    if (p.m_Busy) continue; // занята — пропускаем
-
-                    float dist = Vector3.Distance(transform.position, p.transform.position);
-                    if (dist < bestDist)
-                    {
-                        bestDist = dist;
-                        m_MyPoint = p;
-                    }
-                }
-
-                if (m_MyPoint != null)
-                    m_MyPoint.m_Busy = true;
-
-                return; // нашли (или не нашли) — в этом кадре больше ничего не делаем
+                return; 
             }
 
             // идём к точке по двум осям (Y оставляем как есть)
@@ -92,11 +109,12 @@ namespace AbstractCode
             transform.position = Vector3.MoveTowards(
                 transform.position, target, m_EnemySpeed * Time.deltaTime);
 
-            if (transform.position == target) return;
+            //if (transform.position == target) return;
 
-            // поворачиваемся в сторону движения
-            Vector3 dir = target - transform.position;
-            transform.rotation = Quaternion.LookRotation(dir);
+            // поворачиваемся лицом к игроку
+            Vector3 lookDir = m_Player.position - transform.position;
+            lookDir.y = 0f;
+            transform.rotation = Quaternion.LookRotation(lookDir);
         }
 
         void OnDestroy()
@@ -105,6 +123,17 @@ namespace AbstractCode
                 m_MyPoint.m_Busy = false;
             m_VisualZone.OnEnter.RemoveListener(OnPlayerEnterZone);
             m_VisualZone.OnExit.RemoveListener(OnPlayerExitZone);
+            m_Destructible.EventOnDeath.RemoveListener(ClearPoint);
+        }
+        private void ClearPoint()
+        {
+            if (m_MyPoint != null)
+            {
+                m_MyPoint.m_Busy = false;
+                m_MyPoint = null;
+            }
+
+            enabled = false; // выключаем скрипт
         }
     }
 }

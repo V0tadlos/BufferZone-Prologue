@@ -65,7 +65,7 @@ namespace AbstractCode
                 if(dest != null)
                 {
                     dest.ApplyDamage(m_CurrentDamage);
-                    print(m_CurrentDamage);
+                    print($"Damage = {m_CurrentDamage}");
                     // Выключаем коллайдер после первого касания, чтобы не ударить дважды за взмах
                     SetHitBoxActive(false); 
                 }
