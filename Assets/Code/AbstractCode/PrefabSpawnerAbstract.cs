@@ -44,11 +44,17 @@ namespace AbstractCode
         /// <param name="spawnPoint">Точка, где спавним.</param>
         protected void SpawnObjectOnSpawnPoint(GameObject spawnObject, Transform spawnPoint)
         {
-            GameObject m_SpawnObject = Instantiate(spawnObject, spawnPoint);
+            //spawnPoint.parent возвращает компонент Transform родительского объекта
+            //Если точка спавна лежит в самом корне сцены (не вложена ни в какой другой объект)
+            //, то spawnPoint.parent вернет null.
+            //Для метода Instantiate(spawnObject, null) это абсолютно нормальная ситуация
+            //— он просто создаст объект в корне сцены без всяких ошибок.
+            GameObject m_SpawnObject = Instantiate(spawnObject, spawnPoint.parent);
             m_SpawnObject.transform.position = new Vector3(spawnPoint.position.x,
                                                             spawnPoint.position.y,
                                                                 spawnPoint.position.z);
-            m_SpawnObject.transform.parent = null;
+
+            m_SpawnObject.transform.position = spawnPoint.position;
             Destroy(spawnPoint.gameObject);
         }
     }
