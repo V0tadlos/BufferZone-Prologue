@@ -1,5 +1,6 @@
 using BufferZonePrologue;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace AbstractCode
 {
@@ -18,6 +19,9 @@ namespace AbstractCode
 
         [Header("точка, которую занял этот бот.")]
         protected AttackPointPositionAbstract m_MyPoint;
+        public UnityEvent MyPointFind = new UnityEvent();
+        public UnityEvent MyPointLose = new UnityEvent();
+        public UnityEvent ReadyToAtack = new UnityEvent();
 
         [Header("коллайдер зоны видимости врага.")]
         [SerializeField] protected VisualZoneAbstract m_VisualZone; 
@@ -65,6 +69,7 @@ namespace AbstractCode
                     m_MyPoint.m_Busy = false;
                     m_MyPoint = null;
                 }
+                MyPointLose?.Invoke();
                 return;
             }
 
@@ -102,14 +107,21 @@ namespace AbstractCode
                 return; 
             }
 
+
+            MyPointFind?.Invoke();
             // идём к точке по двум осям (Y оставляем как есть)
             Vector3 target = m_MyPoint.transform.position;
             target.y = transform.position.y;
 
-            transform.position = Vector3.MoveTowards(
+            if(target != transform.position)
+            {
+                transform.position = Vector3.MoveTowards(
                 transform.position, target, m_EnemySpeed * Time.deltaTime);
-
-            //if (transform.position == target) return;
+            }else
+            {
+                ReadyToAtack?.Invoke();
+                print("Ready");
+            }
 
             // поворачиваемся лицом к игроку
             Vector3 lookDir = m_Player.position - transform.position;
