@@ -736,7 +736,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrefabSpawner
   m_PrefabSpawnPoint: {fileID: 1613746321}
-  m_Prefab: {fileID: 6758334166664038823, guid: 4192c7f2a5ed3a547a06af7a50828c6e, type: 3}
+  m_Prefab: {fileID: 1566264821187826953, guid: d02cdf17c62ce1545946b862f64fa084, type: 3}
   m_TimeSpawnDelay: 0
 --- !u!4 &1613746321
 Transform:

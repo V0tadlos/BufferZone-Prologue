@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: SoundsScriptableObject
   m_EditorClassIdentifier: Assembly-CSharp::BufferZonePrologue.SoundsScriptableObject
   m_Sounds:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 95e53e5b8e31dde45804acce5f09199d, type: 3}
+  - {fileID: 8300000, guid: f25e8b0cf59e52f43a8199f056ddfbf5, type: 3}
+  - {fileID: 8300000, guid: e03681fb449e3c14ba277048ee8cca6f, type: 3}
+  - {fileID: 8300000, guid: 12ad5554e50ffd541934e6c6a2d99dd9, type: 3}
+  - {fileID: 8300000, guid: 8ad182f791ea8aa47b510bfce91f4ece, type: 3}
+  - {fileID: 8300000, guid: 4ef6c70255019204cbce941a454d027a, type: 3}
+  - {fileID: 8300000, guid: 6a9163580f47f1549867e47b61a18a12, type: 3}
+  - {fileID: 8300000, guid: 0fa3e9dd99a664a488ad9606dc508069, type: 3}

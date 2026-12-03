@@ -238,7 +238,7 @@ namespace BufferZonePrologue
                 {
                     m_Rigidbody.AddForce(Vector3.left * (m_JumpHeight/1.5f) * m_Rigidbody.mass, ForceMode.Impulse);
                 }
-                if(m_RunVvod == 0)
+                if(m_Jump == 0)
                 {
                     m_PlayerWalkingSpeed = 1;
                     m_PlayerRunningSpeed = 1;

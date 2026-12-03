@@ -24,6 +24,9 @@ namespace BufferZonePrologue
             private new SoundsScriptableObject target => base.target as SoundsScriptableObject;
             public override void OnInspectorGUI()
             {
+                //Строка для сохранения аудиоклипов.
+                EditorGUI.BeginChangeCheck();
+
                 if (target.m_Sounds.Length < soundCount)
                 {
                     //Array.Resize() - системная функция по изменению размеров массива
@@ -35,6 +38,11 @@ namespace BufferZonePrologue
                 {
                     target.m_Sounds[i] = EditorGUILayout.ObjectField(
                         $"{(SoundsEnum)i}: ", target.m_Sounds[i], typeof(AudioClip), false) as AudioClip;
+                }
+
+                if (EditorGUI.EndChangeCheck())
+                {
+                    EditorUtility.SetDirty(target);
                 }
             }
         }

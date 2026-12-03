@@ -12,6 +12,9 @@ namespace AbstractCode
         [SerializeField] protected GameObject m_PlayerPrefab;
         [Header("Смещение между камерой и пресонажем.")]
         [SerializeField] protected Vector3 m_Offset;
+        private readonly Vector3 m_BasicOffset = new Vector3(2, 3, -16);
+        private readonly Vector3 m_ZoomOffset = new Vector3(0, 2, -6);
+
 
         /// <summary>
         /// Расчитываем смещение на старте.

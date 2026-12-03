@@ -20,5 +20,5 @@ MonoBehaviour:
   damageRightHand: 30
   damageLeg: 60
   moveWalkingSpeed: 5
-  moveRunningSpeed: 15
+  moveRunningSpeed: 10
   jumpHeight: 5
