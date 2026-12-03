@@ -14,11 +14,18 @@ namespace BufferZonePrologue
     {
         [Header("OptionsSettings")]
 
+        [Header("Дропдаун разрешения экрана.")]
+        [SerializeField] private Dropdown m_DropdownResolution;
+
         [Header("Слайдер громкости музыки.")]
         [SerializeField] private Slider m_MusicSlider;
 
         [Header("Слайдер громкости звуков.")]
         [SerializeField] private Slider m_SoundsSlider;
+
+        [Header("Разрешение значение.")]
+        private  int m_ResolutionValue;
+        public int ResolutionValue => m_ResolutionValue;
 
         [Header("Музыка значение.")]
         private  float m_MusicValue;
@@ -29,6 +36,7 @@ namespace BufferZonePrologue
         public float SoundsValue => m_SoundsValue;
 
         [Header("События")]
+        public UnityEvent OnResolutionChanged = new UnityEvent();
         public UnityEvent OnMusicChanged = new UnityEvent();
         public UnityEvent OnSoundsChanged = new UnityEvent();
 
@@ -44,12 +52,16 @@ namespace BufferZonePrologue
 
             m_SoundsValue = m_SoundsSlider.value;
             m_SoundsSlider.onValueChanged.AddListener(SoundsChanged);
+
+            m_ResolutionValue = m_DropdownResolution.value;
+            m_DropdownResolution.onValueChanged.AddListener(ResolutionChanged);
         }
 
         private void OnDestroy()
         {
             m_MusicSlider.onValueChanged.RemoveListener(MusicChanged);
             m_SoundsSlider.onValueChanged.RemoveListener(SoundsChanged);
+            m_DropdownResolution.onValueChanged.RemoveListener(ResolutionChanged);
         }
 
         private void MusicChanged(float value)
@@ -64,6 +76,12 @@ namespace BufferZonePrologue
             m_SoundsValue = value;
             print($"m_SoundsValue =  " + m_SoundsValue);
             OnSoundsChanged?.Invoke();
+        }
+        private void ResolutionChanged(int value)
+        {
+            m_ResolutionValue = value;
+            print($"m_ResolutionValue =  " + m_ResolutionValue);
+            OnResolutionChanged?.Invoke();
         }
     }
 }

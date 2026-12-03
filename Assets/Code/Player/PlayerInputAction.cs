@@ -66,6 +66,14 @@ namespace BufferZonePrologue
 
         //Дестракабл игрока
         private DestructiblePlayer m_DestructiblePlayer;
+
+        [Header("Звуки.")]
+        
+        private SoundsEnum m_Jump = SoundsEnum.Jump;
+        private SoundsEnum m_Die  = SoundsEnum.Die;
+
+
+
         private void Awake()
         {
             m_AutoPlayerInputActions = new AutoPlayerInputActions();
@@ -119,12 +127,14 @@ namespace BufferZonePrologue
             if (m_AutoPlayerInputActions.Keyboard.MoveJump.triggered)
             {
                 m_JumpStartEvent.Invoke();
+                m_Jump.Play();
             }
 
             //Боевка.
             if(m_AutoPlayerInputActions.Keyboard.FightHandLeft.triggered == true)
             {
                 m_FightHandLeftVvod.Invoke();
+                
             }
             if(m_AutoPlayerInputActions.Keyboard.FightHandRight.triggered == true)
             {
@@ -244,6 +254,7 @@ namespace BufferZonePrologue
         private void DeathEvent()
         {
             OnDisable();
+            m_Die.Play();
         }
     }
 }

@@ -1,5 +1,6 @@
-using UnityEngine;
+using BufferZonePrologue;
 using System.Collections;
+using UnityEngine;
 
 namespace AbstractCode
 {
@@ -18,6 +19,10 @@ namespace AbstractCode
 
         protected Collider m_Collider;
         protected int m_DamageAmount;
+
+        [Header("Звуки.")]
+        private SoundsEnum m_HandHit = SoundsEnum.HandHit;
+        private SoundsEnum m_LegHit = SoundsEnum.LegHit;
 
         public enum DamageType
         {
@@ -67,7 +72,16 @@ namespace AbstractCode
                     dest.ApplyDamage(m_CurrentDamage);
                     print($"Damage = {m_CurrentDamage}");
                     // Выключаем коллайдер после первого касания, чтобы не ударить дважды за взмах
-                    SetHitBoxActive(false); 
+                    SetHitBoxActive(false);
+
+                    if(damageType == DamageType.DamageLeftHand || damageType == DamageType.DamageRightHand)
+                    {
+                        m_HandHit.Play();
+                    }
+                    if(damageType == DamageType.DamageLeg)
+                    {
+                        m_LegHit.Play();
+                    }
                 }
             }
         }
