@@ -16,7 +16,8 @@ MonoBehaviour:
   hitPoints: 100
   armor: 0
   score: 1
-  damageLeftHand: 10
+  attackSpeed: 1
+  damageLeftHand: 20
   damageRightHand: 30
   damageLeg: 60
   moveWalkingSpeed: 3

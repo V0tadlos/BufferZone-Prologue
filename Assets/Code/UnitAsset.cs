@@ -23,6 +23,8 @@ namespace AbstractCode
         [Header("Очки за убийство. int")]
         public int score = 1;
 
+        [Header("Скорость атаки. float")]
+        public float attackSpeed = 2;
         [Header("УронЛевойРукой. int")]
         public int damageLeftHand = 1;
         [Header("УронПравойРукой. int")]

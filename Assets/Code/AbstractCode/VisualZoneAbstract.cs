@@ -20,6 +20,22 @@ namespace AbstractCode
                 OnEnter?.Invoke();
             }
         }
+        private void OnTriggerStay(Collider other)
+        {
+            if (other.TryGetComponent<PlayerInputAction>(out _))
+            {
+                DestructiblePlayer dest = other.GetComponent<DestructiblePlayer>();
+                if (dest != null)
+                {
+                    if (dest.HitPoints <= 0)
+                    {
+                        print("Vih");
+                        OnExit?.Invoke();
+                        return;
+                    }
+                }
+            }
+        }
         private void OnTriggerExit(Collider other)
         {
             if(other.TryGetComponent<PlayerInputAction>(out _)) 

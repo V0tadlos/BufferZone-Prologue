@@ -3006,6 +3006,7 @@ GameObject:
   - component: {fileID: 3844169323524055217}
   - component: {fileID: -140978021705253262}
   - component: {fileID: 5224230794191865596}
+  - component: {fileID: 9094850300076199195}
   - component: {fileID: -4272944226743028960}
   - component: {fileID: -178540047821936915}
   - component: {fileID: 4687674654145215192}
@@ -3113,6 +3114,29 @@ CapsuleCollider:
   m_Height: 2.2910514
   m_Direction: 1
   m_Center: {x: -0.02178502, y: 1.1, z: 0.1551019}
+--- !u!136 &9094850300076199195
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8383336308164561657}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.42
+  m_Height: 2.2910514
+  m_Direction: 1
+  m_Center: {x: -0.02178502, y: 1.1, z: 0.1551019}
 --- !u!114 &-4272944226743028960
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3134,6 +3158,8 @@ MonoBehaviour:
       m_Calls: []
   m_ExplosionPrefab: {fileID: 0}
   m_ScoreValue: 0
+  m_Point1: {fileID: 601661334618390137}
+  m_Point2: {fileID: 394277294876280266}
 --- !u!114 &-178540047821936915
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -12,7 +12,7 @@ namespace BufferZonePrologue
     /// <summary>
     /// Скрипт управления персонажем.
     /// </summary>
-    public class PlayerInputAction : MonoBehaviour
+    public class PlayerInputAction : MonoBehaviour //TODO: Переделать в синглтон.
     {
         [Header("PlayerInputActions.")]
 
@@ -68,9 +68,9 @@ namespace BufferZonePrologue
         private DestructiblePlayer m_DestructiblePlayer;
 
         [Header("Звуки.")]
-        
+
         private SoundsEnum m_Jump = SoundsEnum.Jump;
-        private SoundsEnum m_Die  = SoundsEnum.Die;
+        private SoundsEnum m_Die = SoundsEnum.Die;
 
 
 
@@ -102,14 +102,21 @@ namespace BufferZonePrologue
 
         private void Update()
         {
+            //Если игра на паузе, игнорим все
+            if (Time.timeScale == 0f)
+            {
+                return;
+            }
+
             if (m_Animator.GetCurrentAnimatorStateInfo(0).IsName("FightHandLeft") ||
-                m_Animator.GetCurrentAnimatorStateInfo(0).IsName("FightHandRight")||
+                m_Animator.GetCurrentAnimatorStateInfo(0).IsName("FightHandRight") ||
                 m_Animator.GetCurrentAnimatorStateInfo(0).IsName("FightKick"))
             {
                 m_SpeedLRVvod = 0f;
                 m_SpeedUDVvod = 0f;
                 m_RunVvod = 0f;
-            } else
+            }
+            else
             {
                 //левоПраво
                 m_SpeedLRVvod = m_AutoPlayerInputActions.Keyboard.MoveLeftRight.ReadValue<float>();
@@ -131,20 +138,20 @@ namespace BufferZonePrologue
             }
 
             //Боевка.
-            if(m_AutoPlayerInputActions.Keyboard.FightHandLeft.triggered == true)
+            if (m_AutoPlayerInputActions.Keyboard.FightHandLeft.triggered == true)
             {
                 m_FightHandLeftVvod.Invoke();
-                
+
             }
-            if(m_AutoPlayerInputActions.Keyboard.FightHandRight.triggered == true)
+            if (m_AutoPlayerInputActions.Keyboard.FightHandRight.triggered == true)
             {
                 m_FightHandRightVvod.Invoke();
             }
-            if(m_AutoPlayerInputActions.Keyboard.FightKick.triggered == true)
+            if (m_AutoPlayerInputActions.Keyboard.FightKick.triggered == true)
             {
                 m_FightKickVvod.Invoke();
             }
-            if(m_AutoPlayerInputActions.Keyboard.Dance.triggered == true)
+            if (m_AutoPlayerInputActions.Keyboard.Dance.triggered == true)
             {
                 m_DanceVvod.Invoke();
             }
@@ -159,7 +166,7 @@ namespace BufferZonePrologue
         private void OnDestroy()
         {
             m_JumpStartEvent.RemoveListener(JumpControlStart);
-            m_GroundChecking.m_JumpFinish.RemoveListener(JumpControlFinish); 
+            m_GroundChecking.m_JumpFinish.RemoveListener(JumpControlFinish);
             m_DestructiblePlayer.EventOnDeath.RemoveListener(DeathEvent);
         }
 
@@ -190,7 +197,7 @@ namespace BufferZonePrologue
                 moveDirection = new Vector3(-m_SpeedUDVvod, 0f, m_SpeedLRVvod);
             }
 
-            if(m_ViewController.CurrentDirection == m_Direction.Left)
+            if (m_ViewController.CurrentDirection == m_Direction.Left)
             {
                 //Вектор направления движения.Переменные m_SpeedUDVvod и m_SpeedLRVvod перенес вверх в Update.
                 moveDirection = new Vector3(m_SpeedUDVvod, 0f, -m_SpeedLRVvod);
@@ -209,13 +216,14 @@ namespace BufferZonePrologue
             {
                 translation = moveDirection * m_PlayerRunningSpeed * Time.fixedDeltaTime;
                 gameObject.transform.Translate(translation);
-            }else
+            }
+            else
             {
                 translation = moveDirection * m_PlayerWalkingSpeed * Time.fixedDeltaTime;
                 gameObject.transform.Translate(translation);
             }
-            
-            if(m_ViewController != null)
+
+            if (m_ViewController != null)
             {
                 m_ViewController.CheckRotation(m_SpeedLRVvod);
             }
@@ -223,7 +231,7 @@ namespace BufferZonePrologue
         private void JumpControlStart()
         {
             //прыжок
-            if(isCorrectGrounded == true)
+            if (isCorrectGrounded == true)
             {
                 // Сбрасываем текущую вертикальную скорость падения/движения по Y перед толчком,
                 // чтобы прыжок всегда был стабильным и одинаковым по высоте
@@ -232,29 +240,41 @@ namespace BufferZonePrologue
                 m_Rigidbody.AddForce(Vector3.up * m_JumpHeight * m_Rigidbody.mass, ForceMode.Impulse);
                 if (m_ViewController.CurrentDirection == m_Direction.Right && m_SpeedLRVvod > 0)
                 {
-                    m_Rigidbody.AddForce(Vector3.right * (m_JumpHeight/1.5f) * m_Rigidbody.mass, ForceMode.Impulse);
+                    m_Rigidbody.AddForce(Vector3.right * (m_JumpHeight / 1.5f) * m_Rigidbody.mass, ForceMode.Impulse);
                 }
                 if (m_ViewController.CurrentDirection == m_Direction.Left && m_SpeedLRVvod < 0)
                 {
-                    m_Rigidbody.AddForce(Vector3.left * (m_JumpHeight/1.5f) * m_Rigidbody.mass, ForceMode.Impulse);
+                    m_Rigidbody.AddForce(Vector3.left * (m_JumpHeight / 1.5f) * m_Rigidbody.mass, ForceMode.Impulse);
                 }
-                if(m_Jump == 0)
+                if (m_Jump == 0)
                 {
                     m_PlayerWalkingSpeed = 1;
                     m_PlayerRunningSpeed = 1;
                 }
             }
         }
-        private void JumpControlFinish() 
+        private void JumpControlFinish()
         {
             m_PlayerWalkingSpeed = m_UnitAsset.moveWalkingSpeed;
             m_PlayerRunningSpeed = m_UnitAsset.moveRunningSpeed;
         }
-
+        private bool isDead = false;
         private void DeathEvent()
         {
+            if(isDead == true)
+            {
+                return;
+            }
+
+            isDead = true;
             OnDisable();
             m_Die.Play();
+            StartCoroutine(DeathPauseRoutine());
+        }
+        private IEnumerator DeathPauseRoutine()
+        {
+            yield return new WaitForSeconds(2.0f);
+            PauseManager.Instance.PauseGame();
         }
     }
 }

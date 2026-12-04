@@ -11,10 +11,10 @@ namespace AbstractCode
     {
         [Header("HitBoxColliderAbstract.")]
 
-        [Tooltip("UnitAsset с настройками.")]
+        [Header("UnitAsset с настройками.")]
         [SerializeField] protected UnitAsset m_UnitAsset;
 
-        [Tooltip("GameObject, который наносит урон.")]
+        [Header("GameObject, который наносит урон.")]
         [SerializeField] protected GameObject m_DamageObject;
 
         protected Collider m_Collider;
@@ -48,11 +48,6 @@ namespace AbstractCode
             m_Collider = m_DamageObject.GetComponent<Collider>();
             m_Collider.enabled = false;
             GetParametersFromAsset(m_UnitAsset);
-        }
-
-        private void Update()
-        {
-            
         }
 
         protected void OnTriggerEnter(Collider collision)
