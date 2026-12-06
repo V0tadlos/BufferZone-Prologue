@@ -32,6 +32,7 @@ namespace BufferZonePrologue
             if (other.GetComponent<PlayerInputAction>() != null)
             {
                 m_Collder.gameObject.SetActive(false);
+                HUD.Instance.m_Zad5Text.gameObject.SetActive(false);
             }
         }
     }

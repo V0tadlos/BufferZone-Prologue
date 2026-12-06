@@ -148,9 +148,16 @@ namespace BufferZonePrologue
             } 
             
             IsDeath = true;
-            //Сбрасываем триггер урона, если он успел сработать в этом же кадре
+            //Сбрасываем триггеры урона ударов
             m_Animator.ResetTrigger(EnemyAnimStringsHash.hash_Damage);
+            m_Animator.ResetTrigger(EnemyAnimStringsHash.hash_FightHandLeft);
+            m_Animator.ResetTrigger(EnemyAnimStringsHash.hash_FightHandRight);
+            m_Animator.ResetTrigger(EnemyAnimStringsHash.hash_FightKick);
 
+            //Выключаем движение
+            m_Animator.SetBool(EnemyAnimStringsHash.hash_IsWalkForward, false);
+
+            //Запускаем смерть
             m_Animator.SetBool(EnemyAnimStringsHash.hash_Death, true);
         }
     }

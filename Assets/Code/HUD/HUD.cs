@@ -33,7 +33,8 @@ namespace BufferZonePrologue
         }
         private void Start()
         {
-            m_DestructiblePlayer = FindAnyObjectByType<DestructiblePlayer>();
+            //m_DestructiblePlayer = FindAnyObjectByType<DestructiblePlayer>();
+
             if (m_DestructiblePlayer != null)
             {
                 m_DestructiblePlayer.EventOnDamage.AddListener(UpdateHitPointsText);
@@ -50,9 +51,21 @@ namespace BufferZonePrologue
             m_DestructiblePlayer.EventOnDeath.RemoveListener(UpdateHitPointsText);
         }
 
-        public void UpdateHitPointsText()
+        private void UpdateHitPointsText()
         {
             m_HitPointsText.text = m_DestructiblePlayer.HitPoints.ToString();
+        }
+
+        //Метод регистрации игрока, для обхода поиска его в старте.
+        //Такие методы вызывать только в старте.
+        //Вызов метода смотри в DestructiblePlayer
+        public void Register_m_DestructiblePlayer(DestructiblePlayer destructiblePlayer)
+        {
+            m_DestructiblePlayer = destructiblePlayer;
+            m_DestructiblePlayer.EventOnDamage.AddListener(UpdateHitPointsText);
+            m_DestructiblePlayer.EventAddHitPoints.AddListener(UpdateHitPointsText);
+            m_DestructiblePlayer.EventOnDeath.AddListener(UpdateHitPointsText);
+            UpdateHitPointsText();
         }
     }
 }
