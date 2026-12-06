@@ -59,6 +59,9 @@ namespace BufferZonePrologue
         public UnityEvent m_FightHandLeftVvod = new UnityEvent();
         public UnityEvent m_FightHandRightVvod = new UnityEvent();
         public UnityEvent m_FightKickVvod = new UnityEvent();
+
+        //Ввод прочее
+        public UnityEvent m_ActionVvod = new UnityEvent();
         public UnityEvent m_DanceVvod = new UnityEvent();
 
         //Контроллер, который следит за направлением персонажа.
@@ -150,6 +153,11 @@ namespace BufferZonePrologue
             if (m_AutoPlayerInputActions.Keyboard.FightKick.triggered == true)
             {
                 m_FightKickVvod.Invoke();
+            }
+            //Прочее
+            if (m_AutoPlayerInputActions.Keyboard.Action.triggered == true)
+            {
+                m_ActionVvod.Invoke();
             }
             if (m_AutoPlayerInputActions.Keyboard.Dance.triggered == true)
             {
@@ -246,7 +254,7 @@ namespace BufferZonePrologue
                 {
                     m_Rigidbody.AddForce(Vector3.left * (m_JumpHeight / 1.5f) * m_Rigidbody.mass, ForceMode.Impulse);
                 }
-                if (m_Jump == 0)
+                if (m_RunVvod == 0)//TODO: Распрыжка
                 {
                     m_PlayerWalkingSpeed = 1;
                     m_PlayerRunningSpeed = 1;

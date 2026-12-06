@@ -120,7 +120,6 @@ namespace AbstractCode
             }else
             {
                 ReadyToAtack?.Invoke();
-                print("Ready");
             }
 
             // поворачиваемся лицом к игроку

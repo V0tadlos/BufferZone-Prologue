@@ -29,7 +29,6 @@ namespace AbstractCode
                 {
                     if (dest.HitPoints <= 0)
                     {
-                        print("Vih");
                         OnExit?.Invoke();
                         return;
                     }

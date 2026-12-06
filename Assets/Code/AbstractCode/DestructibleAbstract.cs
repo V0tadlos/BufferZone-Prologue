@@ -41,9 +41,14 @@ namespace  AbstractCode
         [SerializeField] protected UnityEvent m_EventOnDeath;
         public UnityEvent EventOnDeath => m_EventOnDeath;
 
+        protected bool m_IsDead = false;
+
         [Header("Событие получения урона.")]
         [SerializeField] protected UnityEvent m_EventOnDamage;
         public UnityEvent EventOnDamage => m_EventOnDamage;
+        [Header("Событие пополнения здоровья.")]
+        [SerializeField] protected UnityEvent m_EventAddHitPoints;
+        public UnityEvent EventAddHitPoints => m_EventAddHitPoints;
 
 
         [Header("Префаб, эффекты уничтожения.")]
@@ -79,23 +84,23 @@ namespace  AbstractCode
         /// <param name="damage">Количество урона.</param>
         public void ApplyDamage(int damage)
         {
-            if (m_Indestructible == true)
+            if (m_Indestructible == true || m_IsDead ==true)
             {
                 return;
             }
             int takeDamage =  damage - m_Armor;
-            m_EventOnDamage?.Invoke();
+
             if (takeDamage > 0)
             {
                 m_CurrentHitPoints -= takeDamage;
                 if(m_CurrentHitPoints <= 0)
                 {
                     m_CurrentHitPoints = 0;
+                    OnDeath();
+                } else
+                {
+                    m_EventOnDamage?.Invoke();
                 }
-            }
-            if (m_CurrentHitPoints <= 0)
-            {
-                OnDeath();
             }
         }
         /// <summary>
@@ -106,6 +111,11 @@ namespace  AbstractCode
         {
             //m_CurrentHitPoints = (int)Mathf.Clamp(m_CurrentHitPoints + hp, 0, m_HitPoints);
             m_CurrentHitPoints = m_CurrentHitPoints + hp; 
+            if(m_CurrentHitPoints >= 100)
+            {
+                m_CurrentHitPoints = 100;
+            }
+            m_EventAddHitPoints?.Invoke();
         }
 
         /// <summary>
@@ -113,6 +123,12 @@ namespace  AbstractCode
         /// </summary>
         protected virtual void OnDeath()
         {
+            if (m_IsDead)
+            { 
+                return; 
+            }
+            m_IsDead = true;
+
             if (m_ExplosionPrefab != null)
             {
                 var explosion = Instantiate(m_ExplosionPrefab.gameObject);

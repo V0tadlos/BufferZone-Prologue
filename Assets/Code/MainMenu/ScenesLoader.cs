@@ -21,6 +21,10 @@ namespace BufferZonePrologue
         {
             SceneManager.LoadScene(0);
         }
+        public void StartLevel2()
+        {
+            SceneManager.LoadScene(2);
+        }
         public void Quit()
         {
             Application.Quit();

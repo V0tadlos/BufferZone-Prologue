@@ -61,11 +61,11 @@ namespace AbstractCode
 
             if (collision.transform.root != this.transform.root)
             {
-                var dest = collision.GetComponentInParent<DestructibleAbstract>();
+                var dest = collision.GetComponent<DestructibleAbstract>();
+                //var dest = collision.GetComponentInParent<DestructibleAbstract>();
                 if(dest != null)
                 {
                     dest.ApplyDamage(m_CurrentDamage);
-                    print($"Damage = {m_CurrentDamage}");
                     // Выключаем коллайдер после первого касания, чтобы не ударить дважды за взмах
                     SetHitBoxActive(false);
 
@@ -105,14 +105,14 @@ namespace AbstractCode
 
         private IEnumerator HitBoxTimerRoutine()
         {
-            // 1. Ждем, пока персонаж делает замах
+            //  Ждем, пока персонаж делает замах
             yield return new WaitForSeconds(m_StartDelay);
 
-            // 2. Включаем коллайдер на время самого удара
+            //  Включаем коллайдер на время самого удара
             SetHitBoxActive(true);
             yield return new WaitForSeconds(m_ActiveDuration);
 
-            // 3. Выключаем коллайдер
+            //  Выключаем коллайдер
             SetHitBoxActive(false);
         }
 
